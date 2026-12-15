@@ -6,6 +6,7 @@
 - **4-Page Research Note (EN PDF):** https://ryanh-notes.github.io/open-memory-panel/The_Memory_Wall_in_Numbers_EN.pdf
 - **4-Page Research Note (中文 PDF):** https://ryanh-notes.github.io/open-memory-panel/The_Memory_Wall_in_Numbers_ZH.pdf
 - **Raw Audited CSV (713 rows):** https://ryanh-notes.github.io/open-memory-panel/memory-prices.csv
+- **Series Companion (Supply-Chain Revenue & CapEx):** [Open Taiwan AI Supply-Chain Pulse (2018–2026)](https://ryanh-notes.github.io/open-taiwan-ai-pulse/) ([GitHub](https://github.com/ryanh-notes/open-taiwan-ai-pulse))
 - **Follow Updates on X:** [@ryanh_notes](https://x.com/ryanh_notes)
 
 ## Key Empirical Findings (`v1.2.0`)

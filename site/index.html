@@ -47,6 +47,22 @@
       margin: 0 auto;
       padding: 28px 24px 64px;
     }
+    .series-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 8px 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .series-bar a { color: var(--indigo); font-weight: 600; text-decoration: none; }
+    .series-bar a:hover { text-decoration: underline; }
     /* Header */
     header {
       border-bottom: 2px solid var(--ink);
@@ -338,6 +354,22 @@
 </head>
 <body>
   <div class="wrap">
+    <div class="series-bar">
+      <span data-en="Open AI Economy Data Series · 70-Year Memory Price & BoM Panel (Price Side)"
+            data-zh="开源 AI 经济数据系列 · 70 年存储价格与 BoM 面板（价格端）">
+        Open AI Economy Data Series · 70-Year Memory Price &amp; BoM Panel (Price Side)
+      </span>
+      <span>
+        <a href="https://ryanh-notes.github.io/open-taiwan-ai-pulse/" target="_blank" rel="noopener"
+           data-en="Open Taiwan AI Supply-Chain Pulse (Revenue & CapEx Side) ↗"
+           data-zh="台湾 AI 供应链营收与 CapEx 脉冲（营收端）↗">
+          Open Taiwan AI Supply-Chain Pulse (Revenue &amp; CapEx Side) ↗
+        </a>
+        &nbsp;·&nbsp;
+        <a href="https://x.com/ryanh_notes" target="_blank" rel="noopener">@ryanh_notes</a>
+      </span>
+    </div>
+
     <header>
       <div class="topbar">
         <div class="badge-row">
@@ -546,7 +578,7 @@
 
     <footer>
       <div>
-        <strong>Open Memory Price Panel</strong> · Curated &amp; audited by <strong>Ryan H.</strong> (<a href="https://x.com/ryanh_notes" target="_blank" rel="noopener" style="color:var(--indigo);font-weight:600;">@ryanh_notes</a>) · Reproducible audit: <code>python3 scripts/audit_and_build.py</code>
+        <strong>Open Memory Price Panel</strong> · Curated &amp; audited by <strong>Ryan H.</strong> (<a href="https://x.com/ryanh_notes" target="_blank" rel="noopener" style="color:var(--indigo);font-weight:600;">@ryanh_notes</a>) · <a href="https://github.com/ryanh-notes/open-memory-panel" target="_blank" rel="noopener" style="color:var(--indigo);font-weight:600;">GitHub Repo</a> · <a href="https://ryanh-notes.github.io/open-taiwan-ai-pulse/" target="_blank" rel="noopener" style="color:var(--indigo);font-weight:600;">Open Taiwan AI Pulse</a> · Reproducible audit: <code>python3 scripts/audit_and_build.py</code>
       </div>
       <div>
         Informational &amp; empirical research only; <strong>not investment advice</strong>. Public sources attributed row-by-row (McCallum, Keepa, Epoch AI, TrendForce, SemiAnalysis, retail trackers).
