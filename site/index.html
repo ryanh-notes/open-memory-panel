@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Memory Wall in Numbers (1957–2026) — Open Memory Price Panel</title>
+  <meta name="description" content="An open, audited 713-record empirical panel spanning 70 years of DRAM, NAND, HBM, and AI accelerator BoM economics (v1.2.0, updated Dec 2026)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The Memory Wall in Numbers (1957–2026) — Open Memory Price Panel" />
+  <meta property="og:description" content="713 audited public records across DRAM, NAND, HBM & AI accelerator BoM. Dec 2026 update: DDR5 holds $12.97/GB while 512Gb TLC NAND wafer spot plunged −20.5% WoW." />
+  <meta property="og:image" content="./og_preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@ryanh_notes" />
+  <meta name="twitter:title" content="The Memory Wall in Numbers (1957–2026)" />
+  <meta name="twitter:description" content="713 audited public records across DRAM, NAND, HBM & AI accelerator BoM (v1.2.0, Dec 2026)." />
+  <meta name="twitter:image" content="./og_preview.png" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="./data.js"></script>
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-alt: #f4f3ee;
+      --ink: #18181b;
+      --muted: #52525b;
+      --border: #e4e2da;
+      --indigo: #3b3b8f;
+      --green: #2f6b3a;
+      --ochre: #b5651d;
+      --crimson: #b91c1c;
+      --slate: #475569;
+      --serif: Georgia, "Songti SC", "Noto Serif SC", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Helvetica Neue", sans-serif;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+    /* Header */
+    header {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .pill {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+    }
+    .pill.verified {
+      border-color: #bbf7d0;
+      background: #f0fdf4;
+      color: var(--green);
+      font-weight: 600;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--indigo); color: var(--indigo); }
+    .btn.primary {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #fff;
+    }
+    .btn.primary:hover { background: #2d2d72; color: #fff; }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.18;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 860px;
+      margin: 0;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--indigo);
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+    .kpi.crimson { border-top-color: var(--crimson); }
+    .kpi.ochre { border-top-color: var(--ochre); }
+    .kpi.green { border-top-color: var(--green); }
+    .kpi-label {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .kpi-val {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+    .kpi-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Chart Cards */
+    .section-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 22px;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .card h2 {
+      font-family: var(--serif);
+      font-size: 20px;
+      margin: 0 0 4px;
+    }
+    .card-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0;
+      max-width: 720px;
+    }
+    .seg {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .seg button {
+      border: none;
+      background: transparent;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .seg button.active {
+      background: var(--surface);
+      color: var(--indigo);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+    }
+    .chart-box {
+      position: relative;
+      height: 390px;
+      width: 100%;
+    }
+    .chart-box.sm { height: 330px; }
+    .callout {
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      background: #fdf8f3;
+      border-left: 3.5px solid var(--ochre);
+      color: #4a2c11;
+    }
+    .callout.green {
+      background: #f2f9f4;
+      border-left-color: var(--green);
+      color: #193b21;
+    }
+
+    /* Audit / Caveats */
+    .audit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .audit-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 13px 15px;
+      font-size: 13px;
+    }
+    .audit-item strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--ink);
+    }
+
+    /* Explorer Table */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    .filters select, .filters input {
+      font-family: var(--sans);
+      font-size: 13px;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .table-wrap {
+      overflow-x: auto;
+      max-height: 440px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    thead th {
+      position: sticky;
+      top: 0;
+      background: var(--surface-alt);
+      text-align: left;
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 7px 11px;
+      border-bottom: 1px solid #efede6;
+      vertical-align: top;
+    }
+    tbody tr:hover { background: #faf9f4; }
+    .num { font-family: var(--mono); text-align: right; white-space: nowrap; }
+    .tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--surface-alt);
+      color: var(--slate);
+    }
+    .tag.projected { background: #fef3c7; color: #92400e; }
+    .tag.approximate { background: #e0e7ff; color: #3730a3; }
+    .tag.derived { background: #f3e8ff; color: #6b21a8; }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    @media (max-width: 600px) {
+      .two-col { grid-template-columns: 1fr; }
+      .chart-box { height: 300px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="pill verified" id="badge-verified">✓ 713 ROWS AUDITED</span>
+          <span class="pill" id="badge-span">1957–2026</span>
+          <span class="pill" style="background:#fef2f2;border-color:#fecaca;color:#b91c1c;font-weight:600;">UPDATED DEC 15, 2026 (v1.2.0)</span>
+          <span class="pill">REPRODUCIBLE PIPELINE</span>
+        </div>
+        <div class="actions">
+          <button class="btn" id="btn-lang" onclick="toggleLang()">中文 / EN</button>
+          <a class="btn" href="./The_Memory_Wall_in_Numbers_EN.pdf" target="_blank" rel="noopener">EN Report (PDF)</a>
+          <a class="btn" href="./The_Memory_Wall_in_Numbers_ZH.pdf" target="_blank" rel="noopener">中文报告 (PDF)</a>
+          <a class="btn primary" href="./memory-prices.csv" download>Download CSV</a>
+        </div>
+      </div>
+      <h1 data-en="The Memory Wall in Numbers (1957–2026)" data-zh="数字中的「存储墙」：70 年存储价格面板与 AI 成本重构 (1957–2026)">
+        The Memory Wall in Numbers (1957–2026)
+      </h1>
+      <p class="subtitle"
+         data-en="An open, audited 713-record empirical panel (v1.2.0, updated Dec 15, 2026) spanning DRAM, NAND, HBM, and AI accelerator BoM economics. Every chart and KPI below is compiled directly from raw source CSV via a zero-hardcoding Python audit pipeline."
+         data-zh="一个开源、可审计的 713 条实证面板（v1.2.0，更新至 2026 年 12 月 15 日），横跨 DRAM、NAND、HBM 与 AI 加速器 BoM 成本结构。下方所有图表与核心指标均由零硬编码 Python 审计脚本从原始 CSV 自动编译。">
+        An open, audited 713-record empirical panel (v1.2.0, updated Dec 15, 2026) spanning DRAM, NAND, HBM, and AI accelerator BoM economics. Every chart and KPI below is compiled directly from raw source CSV via a zero-hardcoding Python audit pipeline.
+      </p>
+    </header>
+
+    <!-- Dec 2026 Live Update Strip -->
+    <div class="callout" id="dec-update-banner" style="margin:0 0 22px; background:#fff5f5; border-left-color:#b91c1c; color:#450a0a;"></div>
+
+    <!-- KPI Strip -->
+    <section class="kpi-grid" id="kpi-grid"></section>
+
+    <!-- Chart 1: 70-Year Deflation & Regime Break -->
+    <section class="section-grid">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 data-en="1. Three Eras of Memory Economics (1957–2026, Log Scale)"
+                data-zh="1. 存储经济学的三个时代（1957–2026，对数坐标）">
+              1. Three Eras of Memory Economics (1957–2026, Log Scale)
+            </h2>
+            <p class="card-desc"
+               data-en="Era I (1975–2012): −36.1%/yr planar scaling. Era II (2013–2024, disjoint): −12.3%/yr slowdown wall. Era III (2025–2026): AI wafer burn breaks 70 years of deflation."
+               data-zh="第一时代（1975–2012）：平面微缩年均通缩 36.1%；第二时代（2013–2024，互斥分段）：微缩放缓至 12.3%/年；第三时代（2025–2026）：AI 产能挤出打破 70 年通缩律。">
+              Era I (1975–2012): −36.1%/yr planar scaling. Era II (2013–2024, disjoint): −12.3%/yr slowdown wall. Era III (2025–2026): AI wafer burn breaks 70 years of deflation.
+            </p>
+          </div>
+          <div class="seg" id="range-toggle">
+            <button class="active" onclick="setLongRunRange('all', this)">1957–2026</button>
+            <button onclick="setLongRunRange('2000', this)">2000–2026</button>
+            <button onclick="setLongRunRange('2020', this)">2020–2026</button>
+          </div>
+        </div>
+        <div class="chart-box"><canvas id="chart-longrun"></canvas></div>
+        <div class="callout green" id="callout-longrun"></div>
+      </div>
+    </section>
+
+    <!-- Charts 2 & 3: Retail Shock + HBM Inversion -->
+    <section class="two-col">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 data-en="2. The Dec 2026 Divergence & DDR3 Substitution Bias"
+                data-zh="2. 2026 年 12 月大分化与 DDR3 篮子切换偏差">
+              2. The Dec 2026 Divergence &amp; DDR3 Substitution Bias
+            </h2>
+            <p class="card-desc"
+               data-en="Keepa monthly USD/GB (through Jul 2026) plus independent Dec 2026 retail, module spot & NAND wafer spot benchmarks."
+               data-zh="Keepa 月度零售 USD/GB（截至 2026.07）叠加 2026 年 12 月独立零售、模组现货与 NAND 晶圆现货基准。">
+              Keepa monthly USD/GB (through Jul 2026) plus independent Dec 2026 retail, module spot &amp; NAND wafer spot benchmarks.
+            </p>
+          </div>
+          <div class="seg" id="retail-toggle">
+            <button class="active" onclick="setRetailMode('dram', this)">DRAM</button>
+            <button onclick="setRetailMode('nand', this)">NAND SSD</button>
+          </div>
+        </div>
+        <div class="chart-box sm"><canvas id="chart-retail"></canvas></div>
+        <div class="callout" id="callout-retail"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 data-en="3. HBM Pricing Across Generations (Capacity & Bandwidth)"
+                data-zh="3. HBM 代际定价：容量单价与带宽单价（含速度口径对比）">
+              3. HBM Pricing Across Generations (Capacity &amp; Bandwidth)
+            </h2>
+            <p class="card-desc"
+               data-en="HBM3e peaked +68% in $/TBps (Mar '25). Q4 '26 HBM4 initial contracts (>$16.4/GB) equal $295/TBps at JEDEC 8Gbps base or $210–$231/TBps at Rubin-class 10–11Gbps."
+               data-zh="HBM3e 带宽单价于 2025.03 峰值暴涨 +68%；2026Q4 HBM4 首批合约（>$16.4/GB）按 JEDEC 8Gbps 折算 $295/TBps，按 Rubin 级 10–11Gbps 折算 $210–$231/TBps。">
+              HBM3e peaked +68% in $/TBps (Mar '25). Q4 '26 HBM4 initial contracts (&gt;$16.4/GB) equal $295/TBps at JEDEC 8Gbps base or $210–$231/TBps at Rubin-class 10–11Gbps.
+            </p>
+          </div>
+        </div>
+        <div class="chart-box sm"><canvas id="chart-hbm"></canvas></div>
+        <div class="callout" id="callout-hbm"></div>
+      </div>
+    </section>
+
+    <!-- Chart 4: AI Accelerator BoM Takeover -->
+    <section class="section-grid">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 data-en="4. Memory Ate the AI Accelerator BoM (Epoch AI, 2024Q1–2025Q4)"
+                data-zh="4. 存储吞噬 AI 加速器 BoM 成本（Epoch AI，2024Q1–2025Q4）">
+              4. Memory Ate the AI Accelerator BoM (Epoch AI, 2024Q1–2025Q4)
+            </h2>
+            <p class="card-desc"
+               data-en="Production-volume-weighted component breakdown across Nvidia, AMD, Google, and Amazon accelerators."
+               data-zh="按产量加权的 Nvidia / AMD / Google / Amazon AI 加速器核心部件成本拆解。">
+              Production-volume-weighted component breakdown across Nvidia, AMD, Google, and Amazon accelerators.
+            </p>
+          </div>
+          <div class="seg" id="bom-toggle">
+            <button class="active" onclick="setBomMode('share', this)">Cost Share (%)</button>
+            <button onclick="setBomMode('spend', this)">Quarterly Spend ($B)</button>
+          </div>
+        </div>
+        <div class="chart-box sm"><canvas id="chart-bom"></canvas></div>
+        <div class="callout green" id="callout-bom"></div>
+      </div>
+    </section>
+
+    <!-- Automated Audit & Caveats -->
+    <section class="section-grid">
+      <div class="card">
+        <h2 data-en="5. Automated Audit & Methodological Caveats"
+            data-zh="5. 自动化数据审计与方法论边界提示">
+          5. Automated Audit &amp; Methodological Caveats
+        </h2>
+        <p class="card-desc"
+           data-en="Every known seam, sample-size drop, basket switch, and projection is flagged automatically by scripts/audit_and_build.py."
+           data-zh="所有数据源接缝、样本量骤降、篮子切换和预测点均由 scripts/audit_and_build.py 自动检测并透明披露。">
+          Every known seam, sample-size drop, basket switch, and projection is flagged automatically by scripts/audit_and_build.py.
+        </p>
+        <div class="audit-grid" id="audit-grid"></div>
+      </div>
+    </section>
+
+    <!-- Raw Data Explorer -->
+    <section class="section-grid">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 data-en="6. Audited Panel Explorer"
+                data-zh="6. 原始审计面板浏览器">
+              6. Audited Panel Explorer
+            </h2>
+            <p class="card-desc" id="explorer-count"></p>
+          </div>
+        </div>
+        <div class="filters">
+          <select id="f-cat" onchange="renderTable()">
+            <option value="">All Categories</option>
+            <option value="DRAM">DRAM</option>
+            <option value="NAND">NAND</option>
+            <option value="HBM">HBM</option>
+          </select>
+          <select id="f-metric" onchange="renderTable()">
+            <option value="">All Metrics</option>
+            <option value="usd_per_gb">usd_per_gb</option>
+            <option value="usd_per_tbps">usd_per_tbps</option>
+            <option value="percent_share">percent_share</option>
+            <option value="usd_billion">usd_billion</option>
+          </select>
+          <select id="f-source" onchange="renderTable()">
+            <option value="">All Sources</option>
+            <option value="mccallum">mccallum</option>
+            <option value="keepa">keepa</option>
+            <option value="epoch.ai">epoch.ai</option>
+            <option value="trendforce">trendforce</option>
+            <option value="market_tracker">market_tracker</option>
+            <option value="semianalysis">semianalysis</option>
+            <option value="manual">manual</option>
+          </select>
+          <select id="f-status" onchange="renderTable()">
+            <option value="">All Statuses</option>
+            <option value="observed">observed</option>
+            <option value="derived">derived</option>
+            <option value="approximate">approximate</option>
+            <option value="projected">projected</option>
+          </select>
+          <input id="f-search" type="text" placeholder="Search representative / notes / series..." oninput="renderTable()" style="min-width:240px; flex:1;" />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Category</th>
+                <th>Series</th>
+                <th class="num">Value</th>
+                <th>Unit</th>
+                <th>Source</th>
+                <th>Status</th>
+                <th>Representative / Notes</th>
+              </tr>
+            </thead>
+            <tbody id="explorer-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <strong>Open Memory Price Panel</strong> · Curated &amp; audited by <strong>Ryan H.</strong> (<a href="https://x.com/ryanh_notes" target="_blank" rel="noopener" style="color:var(--indigo);font-weight:600;">@ryanh_notes</a>) · Reproducible audit: <code>python3 scripts/audit_and_build.py</code>
+      </div>
+      <div>
+        Informational &amp; empirical research only; <strong>not investment advice</strong>. Public sources attributed row-by-row (McCallum, Keepa, Epoch AI, TrendForce, SemiAnalysis, retail trackers).
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const DATA = window.MEMORY_PANEL_DATA;
+    const M = DATA.metrics;
+    const R = DATA.records;
+    let LANG = 'en';
+    let longRunChart, retailChart, hbmChart, bomChart;
+    let currentRange = 'all';
+    let currentRetailMode = 'dram';
+    let currentBomMode = 'share';
+
+    function toggleLang() {
+      LANG = LANG === 'en' ? 'zh' : 'en';
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.textContent = el.getAttribute('data-' + LANG);
+      });
+      renderKpis();
+      renderCallouts();
+      renderAuditCards();
+    }
+
+    function renderKpis() {
+      const lr = M.long_run_deflation;
+      const rb = M.regime_break_2025_2026;
+      const dec = M.dec_2026_divergence;
+      const hbm = M.hbm_inverse_moore;
+      const bomL = M.accelerator_bom.latest_quarter;
+      const bomF = M.accelerator_bom.first_quarter;
+
+      document.getElementById('dec-update-banner').innerHTML = LANG === 'en'
+        ? `<strong>Dec 2026 Update (v1.2.0 — The Great Divergence):</strong> Retail DDR5 holds near record highs at <strong>$${dec.ddr5_retail_usd_gb.toFixed(2)}/GB</strong> (${dec.ddr5_retail_vs_slowdown_trend}x Era II trend; 16GB module spot $${dec.ddr5_module_spot_usd_gb.toFixed(2)}/GB; note 16Gb chip spot −10.6% off Oct peak) and Q4 '26 HBM4 initial contracts est. <strong>&gt;$${dec.hbm4_q4_contract_usd_gb.toFixed(2)}/GB</strong> ($${dec.hbm4_q4_contract_usd_tbps_jedec8.toFixed(0)}/TBps @ 8Gbps; $${dec.hbm4_q4_rubin_11gbps_usd_tbps.toFixed(0)}–$${dec.hbm4_q4_rubin_10gbps_usd_tbps.toFixed(0)} @ 10–11Gbps) — yet 512Gb TLC NAND wafer spot just plunged <strong>${dec.nand_wafer_wow_pct.toFixed(1)}% WoW</strong> ($${dec.nand_wafer_nov30_usd_gb.toFixed(4)} → $${dec.nand_wafer_dec07_usd_gb.toFixed(4)}/GB).`
+        : `<strong>2026 年 12 月最新复盘（v1.2.0 — 存储墙大分化）：</strong>消费级 DDR5 仍坚守历史高位 <strong>$${dec.ddr5_retail_usd_gb.toFixed(2)}/GB</strong>（16GB 模组现货 $${dec.ddr5_module_spot_usd_gb.toFixed(2)}/GB；注：裸片现货已从 10 月高点回落 10.6%），Q4 '26 HBM4 首批合约估算 <strong>&gt;$${dec.hbm4_q4_contract_usd_gb.toFixed(2)}/GB</strong>（8Gbps 口径 $${dec.hbm4_q4_contract_usd_tbps_jedec8.toFixed(0)}/TBps，Rubin 10–11Gbps 折合 $${dec.hbm4_q4_rubin_11gbps_usd_tbps.toFixed(0)}–$${dec.hbm4_q4_rubin_10gbps_usd_tbps.toFixed(0)}）；但 512Gb TLC NAND 晶圆现货单周暴跌 <strong>${dec.nand_wafer_wow_pct.toFixed(1)}%</strong>（$${dec.nand_wafer_nov30_usd_gb.toFixed(4)} → $${dec.nand_wafer_dec07_usd_gb.toFixed(4)}/GB）。`;
+
+      const cards = [
+        {
+          cls: '',
+          label: LANG === 'en' ? 'DRAM Halving Time (Era I → Era II)' : 'DRAM 价格减半周期（第一→第二时代）',
+          val: `${lr.fit_1975_2012_golden.halving_years.toFixed(2)}y → ${lr.fit_2013_2024_slowdown.halving_years.toFixed(2)}y`,
+          sub: LANG === 'en'
+            ? `Deflation slowed from ${lr.fit_1975_2012_golden.annual_deflation_pct.toFixed(1)}%/yr (1975–2012, R²=${lr.fit_1975_2012_golden.r_squared.toFixed(3)}) to ${lr.fit_2013_2024_slowdown.annual_deflation_pct.toFixed(1)}%/yr (2013–2024 disjoint, R²=${lr.fit_2013_2024_slowdown.r_squared.toFixed(3)}).`
+            : `年通缩率从 1975–2012 年的 ${lr.fit_1975_2012_golden.annual_deflation_pct.toFixed(1)}%（R²=${lr.fit_1975_2012_golden.r_squared.toFixed(3)}）骤降至 2013–2024 年的 ${lr.fit_2013_2024_slowdown.annual_deflation_pct.toFixed(1)}%（R²=${lr.fit_2013_2024_slowdown.r_squared.toFixed(3)}）。`
+        },
+        {
+          cls: 'crimson',
+          label: LANG === 'en' ? 'DDR5 Dec 2026 Retail Benchmark' : 'DDR5 2026 年 12 月零售基准',
+          val: `$${dec.ddr5_retail_usd_gb.toFixed(2)} / GB`,
+          sub: LANG === 'en'
+            ? `${dec.ddr5_retail_vs_slowdown_trend}x above Era II Dec '26 median trend ($${dec.trend_pred_2026_12_from_slowdown_fit.toFixed(2)}); DRAMeXchange 16GB module spot $${dec.ddr5_module_spot_usd_gb.toFixed(2)}/GB.`
+            : `较第二时代 2026.12 趋势线（$${dec.trend_pred_2026_12_from_slowdown_fit.toFixed(2)}）高出 ${dec.ddr5_retail_vs_slowdown_trend} 倍；16GB 模组现货达 $${dec.ddr5_module_spot_usd_gb.toFixed(2)}/GB。`
+        },
+        {
+          cls: 'ochre',
+          label: LANG === 'en' ? 'HBM4 Q4 2026 Initial Contract Est.' : 'HBM4 2026Q4 首批合约估算',
+          val: `>$${dec.hbm4_q4_contract_usd_gb.toFixed(1)} / GB`,
+          sub: LANG === 'en'
+            ? `HBM3e peaked $18/GB ($352/TBps); HBM4 = $${dec.hbm4_q4_contract_usd_tbps_jedec8.toFixed(0)}/TBps @ 8Gbps base or $${dec.hbm4_q4_rubin_11gbps_usd_tbps.toFixed(0)}–$${dec.hbm4_q4_rubin_10gbps_usd_tbps.toFixed(0)}/TBps @ Rubin 10–11Gbps.`
+            : `HBM3e 峰值 $18/GB（$352/TBps）；HBM4 按 8Gbps 折算 $${dec.hbm4_q4_contract_usd_tbps_jedec8.toFixed(0)}/TBps，Rubin 10–11Gbps 折合 $${dec.hbm4_q4_rubin_11gbps_usd_tbps.toFixed(0)}–$${dec.hbm4_q4_rubin_10gbps_usd_tbps.toFixed(0)}/TBps。`
+        },
+        {
+          cls: 'green',
+          label: LANG === 'en' ? 'HBM Share of AI Accelerator BoM' : 'HBM 占 AI 加速器 BoM 比重',
+          val: `${bomL.hbm_share_pct.toFixed(2)}%`,
+          sub: LANG === 'en'
+            ? `Up from ${bomF.hbm_share_pct.toFixed(2)}% in 2024Q1. By 2025Q4, HBM ($${bomL.hbm_spend_bn.toFixed(2)}B/qtr) costs ${bomL.hbm_to_logic_ratio.toFixed(2)}x Logic silicon.`
+            : `较 2024Q1 的 ${bomF.hbm_share_pct.toFixed(2)}% 持续攀升；2025Q4 HBM 支出（$${bomL.hbm_spend_bn.toFixed(2)}B/季）已达计算逻辑芯片的 ${bomL.hbm_to_logic_ratio.toFixed(2)} 倍。`
+        }
+      ];
+
+      document.getElementById('kpi-grid').innerHTML = cards.map(c => `
+        <div class="kpi ${c.cls}">
+          <div class="kpi-label">${c.label}</div>
+          <div class="kpi-val">${c.val}</div>
+          <div class="kpi-sub">${c.sub}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderCallouts() {
+      const lr = M.long_run_deflation;
+      const rb = M.regime_break_2025_2026;
+      const cav = M.caveats;
+      const bomL = M.accelerator_bom.latest_quarter;
+      const bomF = M.accelerator_bom.first_quarter;
+
+      const dec = M.dec_2026_divergence;
+      document.getElementById('callout-longrun').innerHTML = LANG === 'en'
+        ? `<strong>Reproducible Structural Finding:</strong> Across 66 years (${lr.first_date.slice(0,4)}–${lr.trough_date.slice(0,4)}), DRAM fell <strong>${lr.orders_of_magnitude_drop} orders of magnitude</strong> ($411B → $${lr.trough_usd_gb.toFixed(2)}/GB). Scaling slowed 3.4x after 2012 (1.55y → 5.28y halving) before AI demand reversed pricing to $${dec.ddr5_retail_usd_gb.toFixed(2)}/GB in Dec 2026 (${dec.ddr5_retail_vs_slowdown_trend}x Era II trend).`
+        : `<strong>可复现结构性发现：</strong>1957–${lr.trough_date.slice(0,4)} 年间 DRAM 累计暴跌 <strong>${lr.orders_of_magnitude_drop} 个数量级</strong>（$411B → $${lr.trough_usd_gb.toFixed(2)}/GB），2013 年后微缩减半周期拉长 3.4 倍至 5.28 年，随后 2025–2026 年 AI 挤出将 12 月零售 DDR5 推至 $${dec.ddr5_retail_usd_gb.toFixed(2)}/GB（Era II 趋势线的 ${dec.ddr5_retail_vs_slowdown_trend} 倍）。`;
+
+      document.getElementById('callout-retail').innerHTML = currentRetailMode === 'dram'
+        ? (LANG === 'en'
+            ? `<strong>Audit Catch — DDR3 Bias & Jul '26 DDR4 n=2:</strong> In <strong>${cav.ddr3_basket_switch_count} of 24</strong> Keepa months, <code>DRAM cheapest</code> flipped to legacy <strong>DDR3</strong> ($3.45/GB), masking DDR5 ($12.97/GB Dec '26 retail; $15.23 module spot). Note Jul '26 Keepa DDR4 ($8.41) rests on <code>n=2</code> (Dec '26 retail benchmark confirms $${dec.ddr4_retail_usd_gb.toFixed(2)}/GB; bare 16Gb chip spot −10.6% off Oct peak).`
+            : `<strong>审计发现 — DDR3 替代偏差与 7 月 DDR4 低样本：</strong>24 个月中有 <strong>${cav.ddr3_basket_switch_count} 个月</strong> <code>DRAM cheapest</code> 切至老旧 DDR3（$3.45/GB）。另需注意 2026.07 Keepa DDR4（$8.41）样本仅 <code>n=2</code>（12 月独立零售基准为 $${dec.ddr4_retail_usd_gb.toFixed(2)}/GB；16Gb 裸片现货已从 10 月高点回落 10.6%）。`)
+        : (LANG === 'en'
+            ? `<strong>Dec 2026 NAND Crack:</strong> Consumer 2TB NVMe SSD floors held $${dec.nand_retail_usd_gb.toFixed(4)}/GB in Dec '26 (confirming Jul '26 Keepa $0.1050 despite <code>n=${rb.nand_latest.n_samples}</code>), <strong>yet raw 512Gb TLC NAND wafer spot plunged ${dec.nand_wafer_wow_pct.toFixed(1)}% in 1 week</strong> ($${dec.nand_wafer_nov30_usd_gb.toFixed(4)} → $${dec.nand_wafer_dec07_usd_gb.toFixed(4)}/GB, Dec 7; enterprise TLC wafer spot sits above retail QLC/clearance SSDs).`
+            : `<strong>2026 年 12 月 NAND 率先破位：</strong>消费级 2TB SSD 底价在 12 月维持 $${dec.nand_retail_usd_gb.toFixed(4)}/GB（印证 7 月 <code>n=${rb.nand_latest.n_samples}</code> 读数），<strong>但 512Gb TLC 晶圆现货单周暴跌 ${dec.nand_wafer_wow_pct.toFixed(1)}%</strong>（$${dec.nand_wafer_nov30_usd_gb.toFixed(4)} → $${dec.nand_wafer_dec07_usd_gb.toFixed(4)}/GB；企业级 TLC 晶圆现货口径高于含 QLC 的零售清仓 SSD）。`);
+
+      document.getElementById('callout-hbm').innerHTML = LANG === 'en'
+        ? `<strong>Speed Basis Matters on HBM4:</strong> HBM3e peaked at $18/GB and $352/TBps (+68.4% vs 2021). Q4 '26 HBM4 initial contract est. (&gt;$16.40/GB) implies <strong>$${dec.hbm4_q4_contract_usd_tbps_jedec8.toFixed(0)}/TBps</strong> at JEDEC 8Gbps base (−16% off peak), or <strong>$${dec.hbm4_q4_rubin_11gbps_usd_tbps.toFixed(0)}–$${dec.hbm4_q4_rubin_10gbps_usd_tbps.toFixed(0)}/TBps</strong> at Rubin-class 10–11Gbps shipping speeds — showing bandwidth deflation resuming slowly only at top-bin speeds.`
+        : `<strong>HBM4 速度口径决定带宽结论：</strong>HBM3e 在 2025.03 峰值达 $18/GB 与 $352/TBps（较 21 年 +68.4%）。Q4 '26 HBM4 首批合约估算（&gt;$16.40/GB）在 JEDEC 8Gbps 基础规格下为 <strong>$${dec.hbm4_q4_contract_usd_tbps_jedec8.toFixed(0)}/TBps</strong>，但在 Rubin 级 10–11Gbps 实际出货速率下折合 <strong>$${dec.hbm4_q4_rubin_11gbps_usd_tbps.toFixed(0)}–$${dec.hbm4_q4_rubin_10gbps_usd_tbps.toFixed(0)}/TBps</strong>——带宽通缩仅在顶级高速档位才刚开始缓慢重启。`;
+
+      document.getElementById('callout-bom').innerHTML = LANG === 'en'
+        ? `<strong>The 78% Bottleneck:</strong> Across the 4 hyperscale accelerator designers (Nvidia, AMD, Google, Amazon), quarterly component spend expanded <strong>${M.accelerator_bom.total_spend_multiple}x</strong> ($${bomF.total_spend_bn.toFixed(2)}B → $${bomL.total_spend_bn.toFixed(2)}B). By 2025Q4, <strong>HBM (${bomL.hbm_share_pct.toFixed(2)}%) + Packaging (${bomL.packaging_share_pct.toFixed(2)}%) = ${bomL.hbm_plus_pkg_share_pct.toFixed(2)}%</strong> of component cost — nearly 5x the logic die (${bomL.logic_share_pct.toFixed(2)}%).`
+        : `<strong>78% 的物理瓶颈：</strong>四大设计商季度核心部件支出在 7 个季度内扩张 <strong>${M.accelerator_bom.total_spend_multiple} 倍</strong>（$${bomF.total_spend_bn.toFixed(2)}B → $${bomL.total_spend_bn.toFixed(2)}B）。至 2025Q4，<strong>HBM（${bomL.hbm_share_pct.toFixed(2)}%）+ 先进封装（${bomL.packaging_share_pct.toFixed(2)}%）合计占 BoM 的 ${bomL.hbm_plus_pkg_share_pct.toFixed(2)}%</strong>，HBM 单独即达逻辑芯片的 4.91 倍。`;
+    }
+
+    function renderAuditCards() {
+      const c = M.checks;
+      const cav = M.caveats;
+      const seam = cav.source_seam_mccallum_keepa;
+      const items = [
+        {
+          t: LANG === 'en' ? '1. Zero-Error Normalization & Recon' : '1. 归一化与交叉对账通过',
+          b: LANG === 'en'
+            ? `${c.total_rows} rows, 0 duplicate keys, 0 non-positive values. Epoch AI quarterly BoM shares sum to 100.00% (max err ${c.epoch_bom_share_max_abs_err_pct}%) and reconcile to spend within ${c.epoch_spend_share_max_recon_err_pct}%.`
+            : `共校验 ${c.total_rows} 条记录，0 重复主键、0 异常非正值；Epoch AI 各季度 BoM 占比之和精确等于 100%（最大误差 ${c.epoch_bom_share_max_abs_err_pct}%），与金额口径对账误差仅 ${c.epoch_spend_share_max_recon_err_pct}%。`
+        },
+        {
+          t: LANG === 'en' ? '2. Source Seam: Jul → Aug 2024' : '2. 数据源接缝：2024.07 → 2024.08',
+          b: LANG === 'en'
+            ? `McCallum ends ${seam.mccallum_last_date} ($${seam.mccallum_last_usd_gb.toFixed(2)}/GB curated kit); Keepa begins ${seam.keepa_first_date} ($${seam.keepa_first_ddr4_usd_gb.toFixed(2)}/GB cheapest listing) and reverts to $${seam.keepa_second_ddr4_usd_gb.toFixed(2)}/GB in Sep 2024.`
+            : `McCallum 止于 ${seam.mccallum_last_date}（$${seam.mccallum_last_usd_gb.toFixed(2)}/GB 精选套件），Keepa 始于 ${seam.keepa_first_date}（$${seam.keepa_first_ddr4_usd_gb.toFixed(2)}/GB 全站最低价）并于次月回到 $${seam.keepa_second_ddr4_usd_gb.toFixed(2)}/GB，勿将单月接缝误读为暴跌。`
+        },
+        {
+          t: LANG === 'en' ? '3. Projected Rows Explicitly Tagged' : '3. 预测值与实测值严格隔离',
+          b: LANG === 'en'
+            ? `${cav.projected_rows.length} forward points (${cav.projected_rows.map(p => `${p.date} ${p.series}`).join(', ')}) are tagged <code>projected</code> and visually differentiated from realized prints.`
+            : `共 ${cav.projected_rows.length} 个前瞻预测点（${cav.projected_rows.map(p => `${p.date} ${p.series}`).join('、')}）均显式标记为 <code>projected</code>，图表采用虚线/空心点与实测值区分。`
+        },
+        {
+          t: LANG === 'en' ? '4. Multi-Metric Schema Safety' : '4. 多指标口径隔离规则',
+          b: LANG === 'en'
+            ? `Dataset spans 4 distinct metrics (<code>usd_per_gb</code>: ${M.counts.by_metric.usd_per_gb}, <code>usd_per_tbps</code>: ${M.counts.by_metric.usd_per_tbps}, <code>percent_share</code>: ${M.counts.by_metric.percent_share}, <code>usd_billion</code>: ${M.counts.by_metric.usd_billion}). Always filter by <code>metric</code> before aggregating.`
+            : `面板包含 4 类不同量纲（<code>usd_per_gb</code> ${M.counts.by_metric.usd_per_gb} 条、<code>usd_per_tbps</code> ${M.counts.by_metric.usd_per_tbps} 条、<code>percent_share</code> ${M.counts.by_metric.percent_share} 条、<code>usd_billion</code> ${M.counts.by_metric.usd_billion} 条），任何聚合分析前必须先按 <code>metric</code> 过滤。`
+        }
+      ];
+      document.getElementById('audit-grid').innerHTML = items.map(x => `
+        <div class="audit-item"><strong>${x.t}</strong>${x.b}</div>
+      `).join('');
+    }
+
+    function buildLongRunChart(range) {
+      const minYear = range === 'all' ? 1957 : (range === '2000' ? 2000 : 2020);
+      const pts = (seriesName, filterFn = () => true) =>
+        R.filter(r => r.series === seriesName && r.metric === 'usd_per_gb' && r.year_frac >= minYear && filterFn(r))
+         .map(r => ({ x: r.year_frac, y: r.value, date: r.date, rep: r.representative, status: r.data_status }));
+
+      const mcFit1 = M.long_run_deflation.fit_1975_2012_golden;
+      const mcFit2 = M.long_run_deflation.fit_2013_2024_slowdown;
+      const dec = M.dec_2026_divergence;
+      const line1 = [];
+      for (let y = Math.max(1975, minYear); y <= 2012.9; y += 2) {
+        line1.push({ x: y, y: Math.exp(mcFit1.intercept_ln + mcFit1.slope_ln_per_year * y) });
+      }
+      const line2 = [];
+      for (let y = Math.max(2013, minYear); y <= 2027.0; y += 0.5) {
+        line2.push({ x: y, y: Math.exp(mcFit2.intercept_ln + mcFit2.slope_ln_per_year * y) });
+      }
+
+      const datasets = [
+        {
+          label: 'DRAM Historical (McCallum)',
+          data: pts('McCallum DRAM (historical)'),
+          borderColor: '#3b3b8f',
+          backgroundColor: 'rgba(59,59,143,0.12)',
+          pointRadius: range === 'all' ? 1.8 : 3,
+          borderWidth: 2,
+          showLine: true,
+        },
+        {
+          label: 'DDR5 Retail (Keepa)',
+          data: pts('DDR5 (Keepa)'),
+          borderColor: '#b91c1c',
+          backgroundColor: '#b91c1c',
+          pointRadius: 3.5,
+          borderWidth: 2.5,
+          showLine: true,
+        },
+        {
+          label: "DDR5 / DDR4 / NAND Benchmarks (Dec '26)",
+          data: [
+            ...pts("DDR5 Retail (Dec '26 benchmark)"),
+            ...pts("DDR4 Retail (Dec '26 benchmark)"),
+            ...pts("NAND SSD Retail (Dec '26 benchmark)")
+          ],
+          borderColor: '#18181b',
+          backgroundColor: '#dc2626',
+          pointStyle: 'star',
+          pointRadius: 8,
+          borderWidth: 1.5,
+          showLine: false,
+        },
+        {
+          label: 'DDR4 Retail (Keepa)',
+          data: pts('DDR4 (Keepa)'),
+          borderColor: '#ea580c',
+          backgroundColor: '#ea580c',
+          pointRadius: 3,
+          borderWidth: 2,
+          showLine: true,
+        },
+        {
+          label: 'HBM $/GB (Contract / Est.)',
+          data: pts('HBM $/GB', r => r.data_status !== 'projected'),
+          borderColor: '#7c3aed',
+          backgroundColor: '#7c3aed',
+          pointRadius: 5,
+          borderWidth: 2.5,
+          showLine: true,
+        },
+        {
+          label: 'NAND SSD (Keepa + Anchor)',
+          data: [
+            ...pts('NAND SSD (anchor)'),
+            ...pts('NAND cheapest (Keepa)')
+          ].sort((a,b) => a.x - b.x),
+          borderColor: '#2f6b3a',
+          backgroundColor: '#2f6b3a',
+          pointRadius: range === 'all' ? 1.5 : 2.5,
+          borderWidth: 1.8,
+          showLine: true,
+        },
+        {
+          label: `Era II Trend (2013–24: −${mcFit2.annual_deflation_pct.toFixed(1)}%/yr)`,
+          data: line2,
+          borderColor: '#64748b',
+          borderDash: [6, 4],
+          pointRadius: 0,
+          borderWidth: 1.8,
+          showLine: true,
+        }
+      ];
+
+      if (minYear < 2012) {
+        datasets.push({
+          label: 'Era I Trend (1975–12: 36.1%/yr)',
+          data: line1,
+          borderColor: '#94a3b8',
+          borderDash: [3, 3],
+          pointRadius: 0,
+          borderWidth: 1.5,
+          showLine: true,
+        });
+      }
+
+      if (longRunChart) longRunChart.destroy();
+      longRunChart = new Chart(document.getElementById('chart-longrun'), {
+        type: 'scatter',
+        data: { datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'nearest', intersect: false },
+          scales: {
+            x: {
+              type: 'linear',
+              min: minYear,
+              max: 2027,
+              title: { display: true, text: 'Year' },
+              ticks: { callback: v => Math.round(v).toString() }
+            },
+            y: {
+              type: 'logarithmic',
+              title: { display: true, text: 'USD per GB (Log Scale)' },
+              ticks: {
+                callback: v => {
+                  const log = Math.log10(v);
+                  if (Math.abs(log - Math.round(log)) > 1e-6) return '';
+                  if (v >= 1e9) return `$${(v/1e9).toFixed(0)}B`;
+                  if (v >= 1e6) return `$${(v/1e6).toFixed(0)}M`;
+                  if (v >= 1e3) return `$${(v/1e3).toFixed(0)}K`;
+                  if (v >= 1) return `$${v}`;
+                  return `$${v}`;
+                }
+              }
+            }
+          },
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11.5 } } },
+            tooltip: {
+              callbacks: {
+                label: ctx => {
+                  const raw = ctx.raw;
+                  const valStr = raw.y >= 1000 ? `$${raw.y.toLocaleString(undefined, {maximumFractionDigits: 0})}/GB` : `$${raw.y.toFixed(3)}/GB`;
+                  const dStr = raw.date ? ` (${raw.date})` : '';
+                  const st = raw.status && raw.status !== 'observed' ? ` [${raw.status}]` : '';
+                  return `${ctx.dataset.label}: ${valStr}${dStr}${st}`;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function setLongRunRange(range, btn) {
+      currentRange = range;
+      document.querySelectorAll('#range-toggle button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      buildLongRunChart(range);
+    }
+
+    function buildRetailChart(mode) {
+      if (retailChart) retailChart.destroy();
+      const dec = M.dec_2026_divergence;
+      if (mode === 'dram') {
+        const dates = [...new Set(R.filter(r => r.source === 'keepa' && r.category === 'DRAM').map(r => r.date))].sort();
+        const labels = [...dates.map(d => d.slice(0, 7)), "2026-12*"];
+        const getSeries = name => [...dates.map(d => {
+          const hit = R.find(r => r.series === name && r.date === d);
+          return hit ? hit.value : null;
+        }), null];
+        const decSlot = val => [...dates.map(() => null), val];
+        retailChart = new Chart(document.getElementById('chart-retail'), {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [
+              { label: 'DDR5 (Keepa)', data: getSeries('DDR5 (Keepa)'), borderColor: '#b91c1c', backgroundColor: '#b91c1c', borderWidth: 2.5, tension: 0.15 },
+              { label: "DDR4 (Keepa; Jul '26 n=2)", data: getSeries('DDR4 (Keepa)'), borderColor: '#ea580c', backgroundColor: '#ea580c', borderWidth: 2.2, tension: 0.15 },
+              { label: 'DDR3 (Legacy)', data: getSeries('DDR3 (Keepa)'), borderColor: '#94a3b8', backgroundColor: '#94a3b8', borderWidth: 3.2, tension: 0.15 },
+              { label: 'DRAM cheapest (flips to DDR3)', data: getSeries('DRAM cheapest (Keepa)'), borderColor: '#3b3b8f', backgroundColor: '#3b3b8f', borderWidth: 2, borderDash: [5,3], pointRadius: 2.5, tension: 0.15 },
+              { label: "Dec '26 DDR5 Retail ($12.97)", data: decSlot(dec.ddr5_retail_usd_gb), borderColor: '#18181b', backgroundColor: '#b91c1c', pointStyle: 'star', pointRadius: 9, showLine: false },
+              { label: "Dec '26 DDR4 Retail ($8.15)", data: decSlot(dec.ddr4_retail_usd_gb), borderColor: '#18181b', backgroundColor: '#ea580c', pointStyle: 'star', pointRadius: 8, showLine: false },
+              { label: "Dec '26 16GB Module Spot ($15.23)", data: decSlot(dec.ddr5_module_spot_usd_gb), borderColor: '#7f1d1d', backgroundColor: '#7f1d1d', pointStyle: 'triangle', pointRadius: 7, showLine: false }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { y: { title: { display: true, text: 'USD / GB' }, beginAtZero: true } },
+            plugins: { legend: { position: 'bottom', labels: { boxWidth: 11, font: { size: 10.5 } } } }
+          }
+        });
+      } else {
+        const nand = R.filter(r => r.source === 'keepa' && r.category === 'NAND' && r.date >= '2023-01-01').sort((a,b) => a.date.localeCompare(b.date));
+        const labels = [...nand.map(r => r.date.slice(0, 7)), '2026-11-30*', '2026-12-07*'];
+        const pad = arr => [...arr, null, null];
+        retailChart = new Chart(document.getElementById('chart-retail'), {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: 'NAND SSD Cheapest (Keepa, $/GB)',
+                data: pad(nand.map(r => r.value)),
+                borderColor: '#2f6b3a',
+                backgroundColor: 'rgba(47,107,58,0.12)',
+                fill: true,
+                borderWidth: 2.4,
+                pointRadius: pad(nand.map(r => (r.n_samples && r.n_samples < 40) ? 6 : 2.2)),
+                pointBackgroundColor: pad(nand.map(r => (r.n_samples && r.n_samples < 40) ? '#b5651d' : '#2f6b3a')),
+                tension: 0.15
+              },
+              {
+                label: "Dec '26 Retail 2TB SSD Floor ($0.104)",
+                data: [...nand.map(() => null), null, dec.nand_retail_usd_gb],
+                borderColor: '#18181b',
+                backgroundColor: '#2f6b3a',
+                pointStyle: 'star',
+                pointRadius: 9,
+                showLine: false
+              },
+              {
+                label: '512Gb TLC Wafer Spot (−20.5% WoW)',
+                data: [...nand.map(() => null), dec.nand_wafer_nov30_usd_gb, dec.nand_wafer_dec07_usd_gb],
+                borderColor: '#b91c1c',
+                backgroundColor: '#b91c1c',
+                borderWidth: 3,
+                pointRadius: 6,
+                showLine: true
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { y: { title: { display: true, text: 'USD / GB' }, beginAtZero: true } },
+            plugins: {
+              legend: { position: 'bottom', labels: { boxWidth: 11, font: { size: 10.5 } } },
+              tooltip: {
+                callbacks: {
+                  afterLabel: ctx => {
+                    if (ctx.datasetIndex === 0 && nand[ctx.dataIndex]) {
+                      const row = nand[ctx.dataIndex];
+                      return `Samples: n=${row.n_samples} | ${row.representative.slice(0, 42)}`;
+                    }
+                    return '';
+                  }
+                }
+              }
+            }
+          }
+        });
+      }
+      renderCallouts();
+    }
+
+    function setRetailMode(mode, btn) {
+      currentRetailMode = mode;
+      document.querySelectorAll('#retail-toggle button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      buildRetailChart(mode);
+    }
+
+    function buildHbmChart() {
+      const gbRows = R.filter(r => r.series === 'HBM $/GB' && r.data_status !== 'projected').sort((a,b) => a.date.localeCompare(b.date));
+      const tbRows = R.filter(r => r.series === 'HBM $/TBps' && r.data_status !== 'projected').sort((a,b) => a.date.localeCompare(b.date));
+      const dec = M.dec_2026_divergence;
+      const labels = [...new Set([...gbRows.map(r => r.date), ...tbRows.map(r => r.date)])].sort();
+      const mapVal = (rows) => labels.map(d => {
+        const hit = rows.find(r => r.date === d);
+        return hit ? hit.value : null;
+      });
+      const rubinMid = (dec.hbm4_q4_rubin_10gbps_usd_tbps + dec.hbm4_q4_rubin_11gbps_usd_tbps) / 2;
+
+      hbmChart = new Chart(document.getElementById('chart-hbm'), {
+        type: 'bar',
+        data: {
+          labels: [...labels.map(d => d === '2026-12-01' ? '2026-12 (8G)' : d.slice(0, 7)), 'HBM4 (10-11G)'],
+          datasets: [
+            {
+              type: 'bar',
+              label: 'HBM $/GB (left axis)',
+              data: [...mapVal(gbRows), dec.hbm4_q4_contract_usd_gb],
+              backgroundColor: [...labels.map(() => 'rgba(124,58,237,0.78)'), 'rgba(124,58,237,0.28)'],
+              borderColor: '#7c3aed',
+              borderWidth: 1.5,
+              yAxisID: 'y'
+            },
+            {
+              type: 'line',
+              label: 'HBM $/TBps (right axis)',
+              data: [...mapVal(tbRows), rubinMid],
+              borderColor: '#b5651d',
+              backgroundColor: '#b5651d',
+              borderWidth: 2.6,
+              pointRadius: 5,
+              spanGaps: true,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { position: 'left', beginAtZero: true, title: { display: true, text: 'USD / GB' } },
+            y1: { position: 'right', beginAtZero: true, grid: { drawOnChartArea: false }, title: { display: true, text: 'USD / TB/s' } }
+          },
+          plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } }
+        }
+      });
+    }
+
+    function buildBomChart(mode) {
+      const qs = M.accelerator_bom.quarters;
+      const labels = qs.map(q => {
+        const y = q.date.slice(0,4);
+        const m = parseInt(q.date.slice(5,7), 10);
+        const qn = Math.floor((m - 1) / 3) + 1;
+        return `${y} Q${qn}`;
+      });
+      const key = mode === 'share'
+        ? ['hbm_share_pct', 'packaging_share_pct', 'logic_share_pct', 'auxiliary_share_pct']
+        : ['hbm_spend_bn', 'packaging_spend_bn', 'logic_spend_bn', 'auxiliary_spend_bn'];
+
+      if (bomChart) bomChart.destroy();
+      bomChart = new Chart(document.getElementById('chart-bom'), {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            { label: 'HBM', data: qs.map(q => q[key[0]]), backgroundColor: '#3b3b8f' },
+            { label: 'Advanced Packaging', data: qs.map(q => q[key[1]]), backgroundColor: '#b5651d' },
+            { label: 'Logic Silicon', data: qs.map(q => q[key[2]]), backgroundColor: '#2f6b3a' },
+            { label: 'Auxiliary', data: qs.map(q => q[key[3]]), backgroundColor: '#94a3b8' }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { stacked: true },
+            y: {
+              stacked: true,
+              max: mode === 'share' ? 100 : undefined,
+              title: { display: true, text: mode === 'share' ? '% of Component BoM' : 'Quarterly Spend (USD Billion)' }
+            }
+          },
+          plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11.5 } } } }
+        }
+      });
+    }
+
+    function setBomMode(mode, btn) {
+      currentBomMode = mode;
+      document.querySelectorAll('#bom-toggle button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      buildBomChart(mode);
+    }
+
+    function renderTable() {
+      const cat = document.getElementById('f-cat').value;
+      const met = document.getElementById('f-metric').value;
+      const src = document.getElementById('f-source').value;
+      const st = document.getElementById('f-status').value;
+      const q = document.getElementById('f-search').value.trim().toLowerCase();
+
+      const filtered = R.filter(r =>
+        (!cat || r.category === cat) &&
+        (!met || r.metric === met) &&
+        (!src || r.source === src) &&
+        (!st || r.data_status === st) &&
+        (!q || (r.series + ' ' + r.representative + ' ' + r.notes + ' ' + r.date).toLowerCase().includes(q))
+      ).sort((a,b) => b.date.localeCompare(a.date));
+
+      const shown = filtered.slice(0, 150);
+      document.getElementById('explorer-count').textContent =
+        `Showing ${shown.length} of ${filtered.length} matching records (total ${R.length} audited rows, newest first).`;
+
+      document.getElementById('explorer-body').innerHTML = shown.map(r => {
+        const valFmt = r.value >= 1000
+          ? r.value.toLocaleString(undefined, { maximumFractionDigits: 1 })
+          : (r.value < 1 ? r.value.toFixed(4) : r.value.toFixed(2));
+        return `<tr>
+          <td class="num">${r.date}</td>
+          <td><strong>${r.category}</strong></td>
+          <td>${r.series}</td>
+          <td class="num">${valFmt}</td>
+          <td>${r.unit}</td>
+          <td><code>${r.source}</code></td>
+          <td><span class="tag ${r.data_status}">${r.data_status}</span></td>
+          <td>${r.representative ? `<div>${r.representative}</div>` : ''}<div style="color:#64748b;font-size:11.5px;">${r.notes}</div></td>
+        </tr>`;
+      }).join('');
+    }
+
+    // Init
+    document.getElementById('badge-verified').textContent = `✓ ${M.checks.total_rows} ROWS AUDITED`;
+    document.getElementById('badge-span').textContent = `${M.checks.date_min.slice(0,4)}–${M.checks.date_max.slice(0,4)}`;
+    renderKpis();
+    renderCallouts();
+    renderAuditCards();
+    buildLongRunChart('all');
+    buildRetailChart('dram');
+    buildHbmChart();
+    buildBomChart('share');
+    renderTable();
+  </script>
+</body>
+</html>

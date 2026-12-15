@@ -1,0 +1,56 @@
+# Dual License — Code (MIT) & Original Curation / Charts / Prose (CC BY 4.0)
+
+## 1. Software, Audit Scripts & Dashboard Code — MIT License
+
+Copyright (c) 2026 Ryan H. (@ryanh_notes)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+## 2. Original Schema, Compilation, Figures & Research Prose — CC BY 4.0
+
+Original schema design, audit methodology (`AUDIT_REPORT.md`), generated charts
+(`reports/figures/`), dashboard prose (`site/`), and research notes (`reports/`)
+authored by Ryan H. (@ryanh_notes) are licensed under the Creative Commons
+Attribution 4.0 International License (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+### Upstream Third-Party Data Rights & Attribution Notice
+
+CC BY 4.0 applies ONLY to original curation, schema design, derived code outputs,
+figures, and prose — NOT to underlying third-party vendor rights. Numeric
+observations recorded in `data/raw/memory-prices.csv` are factual market
+observations and publicly reported summary figures attributed row-by-row in the
+`source` and `notes` columns:
+
+- **John C. McCallum** (`jcmit.net`, preserved via Internet Archive): historical DRAM series (`1957–2024`).
+- **Keepa**: retail channel summary observations (`2016–2026`). Subject to Keepa's terms of service; not a redistributed live scraping feed.
+- **Epoch AI** (https://epoch.ai — CC BY 4.0 where applicable): quarterly AI-accelerator BoM share & spend estimates (`2024Q1–2025Q4`), reshaped into long-format panel rows.
+- **TrendForce / DRAMeXchange / TechPowerUp / SemiAnalysis**: publicly reported HBM, module spot, and wafer spot summary figures (`2022–2026`).
+- **Public Retail Trackers (`market_tracker` & `manual` anchors)**: publicly reported summary benchmarks from Tom's Hardware, PCPartPicker, Notebookcheck, RamRadar, Newegg, and DropReference (`2010–2026`).
+
+---
+
+## 3. Non-Advisory Research Disclaimer
+
+All data, charts, code, and commentary in this repository are provided strictly
+for informational and empirical research purposes. Nothing herein constitutes
+investment advice, financial advice, or a recommendation to buy, sell, or hold
+any security.
