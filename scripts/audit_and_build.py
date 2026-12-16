@@ -378,6 +378,7 @@ def audit_and_compute_metrics(
     dec_nand_retail = find_single("NAND SSD Retail (Dec '26 benchmark)", "2026-12-01")
     nov30_nand_wafer = find_single("NAND 512Gb TLC Wafer Spot (TrendForce)", "2026-11-30")
     dec07_nand_wafer = find_single("NAND 512Gb TLC Wafer Spot (TrendForce)", "2026-12-07")
+    dec14_nand_wafer = find_single("NAND 512Gb TLC Wafer Spot (TrendForce)", "2026-12-14")
     dec_hbm4_gb = find_single("HBM $/GB", "2026-12-01")
     dec_hbm4_tbps = find_single("HBM $/TBps", "2026-12-01")
 
@@ -385,6 +386,14 @@ def audit_and_compute_metrics(
         (dec07_nand_wafer["value"] / nov30_nand_wafer["value"] - 1.0) * 100.0, 2
     )
     assert -21.0 < nand_wafer_wow_pct < -20.0, f"Unexpected NAND wafer WoW change: {nand_wafer_wow_pct}"
+    nand_wafer_dec14_wow_pct = round(
+        (dec14_nand_wafer["value"] / dec07_nand_wafer["value"] - 1.0) * 100.0, 2
+    )
+    assert -7.5 < nand_wafer_dec14_wow_pct < -6.5, f"Unexpected Dec 14 NAND wafer WoW change: {nand_wafer_dec14_wow_pct}"
+    nand_wafer_2wk_pct = round(
+        (dec14_nand_wafer["value"] / nov30_nand_wafer["value"] - 1.0) * 100.0, 2
+    )
+    assert -26.5 < nand_wafer_2wk_pct < -25.5, f"Unexpected 2-week NAND wafer change: {nand_wafer_2wk_pct}"
     trend_pred_dec26 = era2_pred("2026-12-01")
     # Rubin-class shipping speed range for HBM4 (2048-bit @ 10 Gbps = 2.56 TB/s; 11 Gbps = 2.816 TB/s)
     hbm4_stack_cost = dec_hbm4_gb["value"] * 36.0
@@ -393,7 +402,7 @@ def audit_and_compute_metrics(
 
     return {
         "generated_at_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "dataset_version": "v1.2.0",
+        "dataset_version": "v1.2.1",
         "checks": {
             **base_checks,
             "epoch_bom_share_max_abs_err_pct": round(max_share_err, 4),
@@ -498,7 +507,7 @@ def audit_and_compute_metrics(
             ),
         },
         "dec_2026_divergence": {
-            "as_of": "2026-12-15",
+            "as_of": "2026-12-16",
             "ddr5_retail_usd_gb": dec_ddr5_retail["value"],
             "ddr5_retail_vs_slowdown_trend": round(dec_ddr5_retail["value"] / trend_pred_dec26, 2),
             "trend_pred_2026_12_from_slowdown_fit": round(trend_pred_dec26, 4),
@@ -507,7 +516,10 @@ def audit_and_compute_metrics(
             "nand_retail_usd_gb": dec_nand_retail["value"],
             "nand_wafer_nov30_usd_gb": nov30_nand_wafer["value"],
             "nand_wafer_dec07_usd_gb": dec07_nand_wafer["value"],
+            "nand_wafer_dec14_usd_gb": dec14_nand_wafer["value"],
             "nand_wafer_wow_pct": nand_wafer_wow_pct,
+            "nand_wafer_dec14_wow_pct": nand_wafer_dec14_wow_pct,
+            "nand_wafer_2wk_pct": nand_wafer_2wk_pct,
             "hbm4_q4_contract_usd_gb": dec_hbm4_gb["value"],
             "hbm4_q4_contract_usd_tbps_jedec8": dec_hbm4_tbps["value"],
             "hbm4_q4_tbps_jedec8_pct_vs_2021": round(

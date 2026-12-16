@@ -1,13 +1,13 @@
 {
-  "generated_at_utc": "2026-12-15T08:49:33Z",
-  "dataset_version": "v1.2.0",
+  "generated_at_utc": "2026-12-16T16:08:00Z",
+  "dataset_version": "v1.2.1",
   "checks": {
-    "total_rows": 713,
+    "total_rows": 714,
     "schema_valid": true,
     "duplicate_primary_keys": 0,
     "non_positive_values": 0,
     "date_min": "1957-01-01",
-    "date_max": "2026-12-07",
+    "date_max": "2026-12-14",
     "epoch_bom_share_max_abs_err_pct": 0.01,
     "epoch_spend_share_max_recon_err_pct": 0.0048,
     "all_assertions_passed": true
@@ -16,19 +16,19 @@
     "by_category": {
       "DRAM": 510,
       "HBM": 78,
-      "NAND": 125
+      "NAND": 126
     },
     "by_source": {
       "keepa": 214,
       "market_tracker": 3,
-      "trendforce": 12,
+      "trendforce": 13,
       "mccallum": 411,
       "epoch.ai": 64,
       "manual": 7,
       "semianalysis": 2
     },
     "by_metric": {
-      "usd_per_gb": 643,
+      "usd_per_gb": 644,
       "percent_share": 32,
       "usd_billion": 32,
       "usd_per_tbps": 6
@@ -36,7 +36,7 @@
     "by_status": {
       "observed": 627,
       "approximate": 76,
-      "derived": 8,
+      "derived": 9,
       "projected": 2
     },
     "unique_series": 22
@@ -328,7 +328,7 @@
     "total_spend_multiple": 5.36
   },
   "dec_2026_divergence": {
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-16",
     "ddr5_retail_usd_gb": 12.97,
     "ddr5_retail_vs_slowdown_trend": 9.94,
     "trend_pred_2026_12_from_slowdown_fit": 1.3046,
@@ -337,7 +337,10 @@
     "nand_retail_usd_gb": 0.1038,
     "nand_wafer_nov30_usd_gb": 0.19781,
     "nand_wafer_dec07_usd_gb": 0.15733,
+    "nand_wafer_dec14_usd_gb": 0.14648,
     "nand_wafer_wow_pct": -20.46,
+    "nand_wafer_dec14_wow_pct": -6.9,
+    "nand_wafer_2wk_pct": -25.95,
     "hbm4_q4_contract_usd_gb": 16.4,
     "hbm4_q4_contract_usd_tbps_jedec8": 295.0,
     "hbm4_q4_tbps_jedec8_pct_vs_2021": 41.1,

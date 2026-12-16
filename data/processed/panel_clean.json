@@ -8260,6 +8260,20 @@
     "data_status": "derived"
   },
   {
+    "date": "2026-12-14",
+    "year_frac": 2026.95068,
+    "category": "NAND",
+    "series": "NAND 512Gb TLC Wafer Spot (TrendForce)",
+    "metric": "usd_per_gb",
+    "value": 0.14648,
+    "unit": "USD/GB",
+    "source": "trendforce",
+    "n_samples": null,
+    "representative": "512Gb (64GB) TLC NAND wafer spot avg $9.375 (-6.89% WoW; -25.95% 2wk)",
+    "notes": "Derived from TrendForce weekly wafer spot ($9.375 / 64GB, week of Dec 14 2026; TrendForce official release Dec 16)",
+    "data_status": "derived"
+  },
+  {
     "date": "2010-06-01",
     "year_frac": 2010.4137,
     "category": "NAND",

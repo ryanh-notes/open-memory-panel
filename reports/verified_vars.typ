@@ -1,6 +1,6 @@
 // Auto-generated from data/processed/metrics_verified.json — do not hand-edit.
-#let v_version = "v1.2.0"
-#let v_rows = "713"
+#let v_version = "v1.2.1"
+#let v_rows = "714"
 #let v_span = "1957–2026"
 #let v_orders_drop = "11.51"
 #let v_first_usd_gb = "$411B"

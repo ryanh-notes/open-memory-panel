@@ -1,8 +1,8 @@
 # Automated Data Audit Report — Open Memory Price Panel (1957–2026)
 
-- **Dataset Version:** `v1.2.0`
-- **Generated (UTC):** `2026-12-15T08:49:33Z`
-- **Total Verified Rows:** `713` (`1957-01-01` to `2026-12-07`)
+- **Dataset Version:** `v1.2.1`
+- **Generated (UTC):** `2026-12-16T16:08:00Z`
+- **Total Verified Rows:** `714` (`1957-01-01` to `2026-12-14`)
 - **Assertions Passed:** `True` (0 duplicate keys, 0 non-positive values, BoM share max sum error `0.01%`, spend-vs-share max recon error `0.0048%`)
 
 ## 1. Reproducible Headline Benchmarks
@@ -34,4 +34,4 @@
 4. **Projected / Forward Data Points Explicitly Tagged:**
    The following rows are tagged `data_status = projected` and rendered with dashed/hollow styling rather than mixed with realized prints: `2026-09-01 HBM $/GB` (`16.5 USD/GB`), `2026-09-01 HBM $/TBps` (`297.0 USD per TB/s`).
 5. **Multi-Metric Schema Discipline:**
-   The 713 rows span 4 distinct metrics (`usd_per_gb`: 643, `usd_per_tbps`: 6, `percent_share`: 32, `usd_billion`: 32). Downstream queries MUST filter on `metric` before aggregating.
+   The 714 rows span 4 distinct metrics (`usd_per_gb`: 644, `usd_per_tbps`: 6, `percent_share`: 32, `usd_billion`: 32). Downstream queries MUST filter on `metric` before aggregating.
