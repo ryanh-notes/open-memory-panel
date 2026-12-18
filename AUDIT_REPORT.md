@@ -1,7 +1,7 @@
 # Automated Data Audit Report — Open Memory Price Panel (1957–2026)
 
-- **Dataset Version:** `v1.2.1`
-- **Generated (UTC):** `2026-12-16T16:08:00Z`
+- **Dataset Version:** `v2.0.0`
+- **Content SHA-256 Fingerprint:** `efec35ced924` (`efec35ced924f68c56d0bd41c445f600059fe917e19a2f4ad01d498d2700b6dc`)
 - **Total Verified Rows:** `714` (`1957-01-01` to `2026-12-14`)
 - **Assertions Passed:** `True` (0 duplicate keys, 0 non-positive values, BoM share max sum error `0.01%`, spend-vs-share max recon error `0.0048%`)
 

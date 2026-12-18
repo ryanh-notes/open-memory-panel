@@ -1,0 +1,464 @@
+{
+  "accelerator_bom": {
+    "first_quarter": {
+      "auxiliary_share_pct": 15.08,
+      "auxiliary_spend_bn": 0.4875,
+      "date": "2024-01-01",
+      "hbm_plus_pkg_share_pct": 70.76,
+      "hbm_share_pct": 51.87,
+      "hbm_spend_bn": 1.6773,
+      "hbm_to_logic_ratio": 3.663,
+      "logic_share_pct": 14.16,
+      "logic_spend_bn": 0.4579,
+      "packaging_share_pct": 18.89,
+      "packaging_spend_bn": 0.6109,
+      "share_sum_pct": 100.0,
+      "total_spend_bn": 3.2336
+    },
+    "hbm_spend_multiple": 6.56,
+    "latest_quarter": {
+      "auxiliary_share_pct": 8.83,
+      "auxiliary_spend_bn": 1.5319,
+      "date": "2025-10-01",
+      "hbm_plus_pkg_share_pct": 78.24,
+      "hbm_share_pct": 63.42,
+      "hbm_spend_bn": 11.0007,
+      "hbm_to_logic_ratio": 4.906,
+      "logic_share_pct": 12.93,
+      "logic_spend_bn": 2.2421,
+      "packaging_share_pct": 14.82,
+      "packaging_spend_bn": 2.5715,
+      "share_sum_pct": 100.0,
+      "total_spend_bn": 17.3462
+    },
+    "quarters": [
+      {
+        "auxiliary_share_pct": 15.08,
+        "auxiliary_spend_bn": 0.4875,
+        "date": "2024-01-01",
+        "hbm_plus_pkg_share_pct": 70.76,
+        "hbm_share_pct": 51.87,
+        "hbm_spend_bn": 1.6773,
+        "hbm_to_logic_ratio": 3.663,
+        "logic_share_pct": 14.16,
+        "logic_spend_bn": 0.4579,
+        "packaging_share_pct": 18.89,
+        "packaging_spend_bn": 0.6109,
+        "share_sum_pct": 100.0,
+        "total_spend_bn": 3.2336
+      },
+      {
+        "auxiliary_share_pct": 14.2,
+        "auxiliary_spend_bn": 0.6061,
+        "date": "2024-04-01",
+        "hbm_plus_pkg_share_pct": 72.19,
+        "hbm_share_pct": 54.04,
+        "hbm_spend_bn": 2.3065,
+        "hbm_to_logic_ratio": 3.971,
+        "logic_share_pct": 13.61,
+        "logic_spend_bn": 0.5808,
+        "packaging_share_pct": 18.15,
+        "packaging_spend_bn": 0.7745,
+        "share_sum_pct": 100.0,
+        "total_spend_bn": 4.2679
+      },
+      {
+        "auxiliary_share_pct": 12.37,
+        "auxiliary_spend_bn": 0.7389,
+        "date": "2024-07-01",
+        "hbm_plus_pkg_share_pct": 73.86,
+        "hbm_share_pct": 55.9,
+        "hbm_spend_bn": 3.3393,
+        "hbm_to_logic_ratio": 4.059,
+        "logic_share_pct": 13.77,
+        "logic_spend_bn": 0.8227,
+        "packaging_share_pct": 17.96,
+        "packaging_spend_bn": 1.073,
+        "share_sum_pct": 100.0,
+        "total_spend_bn": 5.9739
+      },
+      {
+        "auxiliary_share_pct": 11.2,
+        "auxiliary_spend_bn": 0.9523,
+        "date": "2024-10-01",
+        "hbm_plus_pkg_share_pct": 74.34,
+        "hbm_share_pct": 56.52,
+        "hbm_spend_bn": 4.8054,
+        "hbm_to_logic_ratio": 3.91,
+        "logic_share_pct": 14.45,
+        "logic_spend_bn": 1.2289,
+        "packaging_share_pct": 17.82,
+        "packaging_spend_bn": 1.5148,
+        "share_sum_pct": 99.99,
+        "total_spend_bn": 8.5014
+      },
+      {
+        "auxiliary_share_pct": 12.35,
+        "auxiliary_spend_bn": 1.2167,
+        "date": "2025-01-01",
+        "hbm_plus_pkg_share_pct": 73.36,
+        "hbm_share_pct": 56.16,
+        "hbm_spend_bn": 5.5342,
+        "hbm_to_logic_ratio": 3.93,
+        "logic_share_pct": 14.29,
+        "logic_spend_bn": 1.4082,
+        "packaging_share_pct": 17.2,
+        "packaging_spend_bn": 1.6949,
+        "share_sum_pct": 100.0,
+        "total_spend_bn": 9.854
+      },
+      {
+        "auxiliary_share_pct": 10.71,
+        "auxiliary_spend_bn": 1.1499,
+        "date": "2025-04-01",
+        "hbm_plus_pkg_share_pct": 75.26,
+        "hbm_share_pct": 58.52,
+        "hbm_spend_bn": 6.2846,
+        "hbm_to_logic_ratio": 4.172,
+        "logic_share_pct": 14.03,
+        "logic_spend_bn": 1.5063,
+        "packaging_share_pct": 16.74,
+        "packaging_spend_bn": 1.7979,
+        "share_sum_pct": 100.0,
+        "total_spend_bn": 10.7387
+      },
+      {
+        "auxiliary_share_pct": 9.71,
+        "auxiliary_spend_bn": 1.3816,
+        "date": "2025-07-01",
+        "hbm_plus_pkg_share_pct": 77.04,
+        "hbm_share_pct": 61.29,
+        "hbm_spend_bn": 8.7238,
+        "hbm_to_logic_ratio": 4.624,
+        "logic_share_pct": 13.26,
+        "logic_spend_bn": 1.8867,
+        "packaging_share_pct": 15.75,
+        "packaging_spend_bn": 2.2416,
+        "share_sum_pct": 100.01,
+        "total_spend_bn": 14.2337
+      },
+      {
+        "auxiliary_share_pct": 8.83,
+        "auxiliary_spend_bn": 1.5319,
+        "date": "2025-10-01",
+        "hbm_plus_pkg_share_pct": 78.24,
+        "hbm_share_pct": 63.42,
+        "hbm_spend_bn": 11.0007,
+        "hbm_to_logic_ratio": 4.906,
+        "logic_share_pct": 12.93,
+        "logic_spend_bn": 2.2421,
+        "packaging_share_pct": 14.82,
+        "packaging_spend_bn": 2.5715,
+        "share_sum_pct": 100.0,
+        "total_spend_bn": 17.3462
+      }
+    ],
+    "total_spend_multiple": 5.36
+  },
+  "caveats": {
+    "ddr3_basket_switch_count": 9,
+    "ddr3_basket_switch_months": [
+      {
+        "cheapest_usd_gb": 1.49875,
+        "date": "2025-05-01",
+        "ddr3_usd_gb": 1.49875,
+        "ddr4_usd_gb": 1.74875,
+        "ddr5_usd_gb": 2.87375
+      },
+      {
+        "cheapest_usd_gb": 2.88,
+        "date": "2025-11-01",
+        "ddr3_usd_gb": 2.88,
+        "ddr4_usd_gb": 3.67375,
+        "ddr5_usd_gb": 4.96875
+      },
+      {
+        "cheapest_usd_gb": 2.85,
+        "date": "2026-01-01",
+        "ddr3_usd_gb": 2.85,
+        "ddr4_usd_gb": 4.03562,
+        "ddr5_usd_gb": 9.87375
+      },
+      {
+        "cheapest_usd_gb": 5.375,
+        "date": "2026-02-01",
+        "ddr3_usd_gb": 5.375,
+        "ddr4_usd_gb": 6.2475,
+        "ddr5_usd_gb": 9.87375
+      },
+      {
+        "cheapest_usd_gb": 4.71687,
+        "date": "2026-03-01",
+        "ddr3_usd_gb": 4.71687,
+        "ddr4_usd_gb": 7.21781,
+        "ddr5_usd_gb": 13.28125
+      },
+      {
+        "cheapest_usd_gb": 2.855,
+        "date": "2026-04-01",
+        "ddr3_usd_gb": 2.855,
+        "ddr4_usd_gb": 7.18375,
+        "ddr5_usd_gb": 10.9375
+      },
+      {
+        "cheapest_usd_gb": 3.45094,
+        "date": "2026-05-01",
+        "ddr3_usd_gb": 3.45094,
+        "ddr4_usd_gb": 7.2475,
+        "ddr5_usd_gb": 7.10938
+      },
+      {
+        "cheapest_usd_gb": 3.63625,
+        "date": "2026-06-01",
+        "ddr3_usd_gb": 3.63625,
+        "ddr4_usd_gb": 5.95812,
+        "ddr5_usd_gb": 9.37312
+      },
+      {
+        "cheapest_usd_gb": 3.44625,
+        "date": "2026-07-01",
+        "ddr3_usd_gb": 3.44625,
+        "ddr4_usd_gb": 8.40625,
+        "ddr5_usd_gb": 11.40609
+      }
+    ],
+    "dram_low_sample_months": [
+      {
+        "date": "2026-07-01",
+        "n_samples": 2,
+        "series": "DDR4 (Keepa)",
+        "series_median_n": 30,
+        "value": 8.4062
+      }
+    ],
+    "nand_early_low_sample_count": 31,
+    "nand_recent_low_sample_months": [
+      {
+        "date": "2026-07-01",
+        "n_samples": 21,
+        "value": 0.105
+      }
+    ],
+    "nand_recent_median_samples": 109,
+    "projected_rows": [
+      {
+        "date": "2026-09-01",
+        "notes": "Projected; ~$14 initial est to ~20% premium over HBM3e (TrendForce/Silicon Analysts)",
+        "series": "HBM $/GB",
+        "source": "trendforce",
+        "unit": "USD/GB",
+        "value": 16.5
+      },
+      {
+        "date": "2026-09-01",
+        "notes": "Derived; HBM4 ~2 TB/s (JEDEC) projected",
+        "series": "HBM $/TBps",
+        "source": "trendforce",
+        "unit": "USD per TB/s",
+        "value": 297.0
+      }
+    ],
+    "source_seam_mccallum_keepa": {
+      "keepa_first_date": "2024-08-01",
+      "keepa_first_ddr4_usd_gb": 0.89797,
+      "keepa_second_date": "2024-09-01",
+      "keepa_second_ddr4_usd_gb": 1.625,
+      "mccallum_last_date": "2024-07-01",
+      "mccallum_last_usd_gb": 1.53
+    }
+  },
+  "checks": {
+    "all_assertions_passed": true,
+    "date_max": "2026-12-14",
+    "date_min": "1957-01-01",
+    "duplicate_primary_keys": 0,
+    "epoch_bom_share_max_abs_err_pct": 0.01,
+    "epoch_spend_share_max_recon_err_pct": 0.0048,
+    "non_positive_values": 0,
+    "schema_valid": true,
+    "total_rows": 714
+  },
+  "content_sha256": "efec35ced924f68c56d0bd41c445f600059fe917e19a2f4ad01d498d2700b6dc",
+  "counts": {
+    "by_category": {
+      "DRAM": 510,
+      "HBM": 78,
+      "NAND": 126
+    },
+    "by_metric": {
+      "percent_share": 32,
+      "usd_billion": 32,
+      "usd_per_gb": 644,
+      "usd_per_tbps": 6
+    },
+    "by_source": {
+      "epoch.ai": 64,
+      "keepa": 214,
+      "manual": 7,
+      "market_tracker": 3,
+      "mccallum": 411,
+      "semianalysis": 2,
+      "trendforce": 13
+    },
+    "by_status": {
+      "approximate": 76,
+      "derived": 9,
+      "observed": 627,
+      "projected": 2
+    },
+    "unique_series": 22
+  },
+  "dataset_version": "v2.0.0",
+  "dec_2026_divergence": {
+    "as_of": "2026-12-16",
+    "ddr4_retail_usd_gb": 8.15,
+    "ddr5_module_spot_usd_gb": 15.23,
+    "ddr5_retail_usd_gb": 12.97,
+    "ddr5_retail_vs_slowdown_trend": 9.94,
+    "hbm4_q4_contract_usd_gb": 16.4,
+    "hbm4_q4_contract_usd_tbps_jedec8": 295.0,
+    "hbm4_q4_rubin_10gbps_usd_tbps": 230.6,
+    "hbm4_q4_rubin_11gbps_usd_tbps": 209.7,
+    "hbm4_q4_tbps_jedec8_pct_vs_2021": 41.1,
+    "hbm4_q4_tbps_pct_vs_peak": -16.2,
+    "nand_retail_usd_gb": 0.1038,
+    "nand_wafer_2wk_pct": -25.95,
+    "nand_wafer_dec07_usd_gb": 0.15733,
+    "nand_wafer_dec14_usd_gb": 0.14648,
+    "nand_wafer_dec14_wow_pct": -6.9,
+    "nand_wafer_nov30_usd_gb": 0.19781,
+    "nand_wafer_wow_pct": -20.46,
+    "trend_pred_2026_12_from_slowdown_fit": 1.3046
+  },
+  "fingerprint": "efec35ced924",
+  "hbm_inverse_moore": {
+    "gb_first": {
+      "date": "2021-06-01",
+      "label": "HBM2e ~$6/GB",
+      "usd_gb": 6.0
+    },
+    "gb_latest": {
+      "date": "2026-12-01",
+      "label": "HBM4 initial ramp contract >$2.05/Gb (~$550-$600 per 36GB 12-Hi stack)",
+      "status": "approximate",
+      "usd_gb": 16.4
+    },
+    "gb_peak": {
+      "date": "2025-03-01",
+      "label": "HBM3e peak ~$18/GB (range $17-20)",
+      "usd_gb": 18.0
+    },
+    "gb_peak_multiple_vs_2021": 3.0,
+    "gb_projected": {
+      "date": "2026-09-01",
+      "label": "HBM4 ~$16.5/GB projected (Q3 2026 launch)",
+      "usd_gb": 16.5
+    },
+    "tbps_first": {
+      "date": "2021-06-01",
+      "usd_tbps": 209.0
+    },
+    "tbps_latest": {
+      "date": "2026-12-01",
+      "status": "derived",
+      "usd_tbps": 295.0
+    },
+    "tbps_peak": {
+      "date": "2025-03-01",
+      "usd_tbps": 352.0
+    },
+    "tbps_peak_pct_change_vs_2021": 68.4,
+    "tbps_projected": {
+      "date": "2026-09-01",
+      "usd_tbps": 297.0
+    }
+  },
+  "long_run_deflation": {
+    "first_date": "1957-01-01",
+    "first_representative": "transistor Flip-Flop",
+    "first_usd_gb": 411041792000.0,
+    "fit_1957_2024": {
+      "annual_deflation_pct": 31.2798,
+      "halving_years": 1.8478,
+      "intercept_ln": 757.9361,
+      "n": 411,
+      "r_squared": 0.9622,
+      "rmse_ln": 1.0225,
+      "slope_ln_per_year": -0.3751
+    },
+    "fit_1975_2012_golden": {
+      "annual_deflation_pct": 36.0706,
+      "halving_years": 1.5493,
+      "intercept_ln": 901.8639,
+      "n": 295,
+      "r_squared": 0.9776,
+      "rmse_ln": 0.6208,
+      "slope_ln_per_year": -0.4474
+    },
+    "fit_2013_2024_slowdown": {
+      "annual_deflation_pct": 12.3097,
+      "halving_years": 5.2767,
+      "intercept_ln": 266.5203,
+      "n": 109,
+      "r_squared": 0.7098,
+      "rmse_ln": 0.2749,
+      "slope_ln_per_year": -0.1314
+    },
+    "orders_of_magnitude_drop": 11.51,
+    "trough_date": "2023-10-31",
+    "trough_usd_gb": 1.28
+  },
+  "regime_break_2025_2026": {
+    "ddr4_jun2026": {
+      "date": "2026-06-01",
+      "n_samples": 65,
+      "usd_gb": 5.9581
+    },
+    "ddr4_latest": {
+      "date": "2026-07-01",
+      "n_samples": 2,
+      "usd_gb": 8.4062
+    },
+    "ddr4_latest_multiple_vs_slowdown_trend": 6.1,
+    "ddr4_multiple_vs_sep2025": 3.97,
+    "ddr4_multiple_vs_trough": 9.36,
+    "ddr4_sep2025": {
+      "date": "2025-09-01",
+      "usd_gb": 2.1162
+    },
+    "ddr4_trough": {
+      "date": "2024-08-01",
+      "usd_gb": 0.898
+    },
+    "ddr5_latest": {
+      "date": "2026-07-01",
+      "n_samples": 20,
+      "usd_gb": 11.4061
+    },
+    "ddr5_latest_multiple_vs_slowdown_trend": 8.27,
+    "ddr5_peak": {
+      "date": "2026-03-01",
+      "usd_gb": 13.2812
+    },
+    "ddr5_peak_multiple_vs_slowdown_trend": 9.22,
+    "ddr5_peak_multiple_vs_trough": 7.23,
+    "ddr5_trough": {
+      "date": "2024-12-01",
+      "usd_gb": 1.8372
+    },
+    "latest_keepa_date": "2026-07-01",
+    "nand_2025_trough": {
+      "date": "2025-07-01",
+      "usd_gb": 0.04462
+    },
+    "nand_latest": {
+      "date": "2026-07-01",
+      "n_samples": 21,
+      "usd_gb": 0.105
+    },
+    "nand_multiple_vs_2025_trough": 2.35,
+    "trend_pred_2026_03_from_slowdown_fit": 1.4403,
+    "trend_pred_2026_07_from_1957_fit": 0.1046,
+    "trend_pred_2026_07_from_slowdown_fit": 1.3784
+  }
+}

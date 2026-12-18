@@ -1,31 +1,70 @@
-name: Deploy Open Memory Panel to GitHub Pages
+name: Audit, Parquet Export & GitHub Pages Deploy (v2.0)
 
 on:
+  schedule:
+    # Weekly Monday check & deterministic verification
+    - cron: "0 6 * * 1"
   push:
     branches: ["main"]
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
 concurrency:
-  group: "pages"
+  group: "pages-open-memory-panel"
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  audit-and-test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pytest (pinned)
+        run: pip install --quiet pytest==8.3.4
+
+      - name: Run zero-dependency audit & verify deterministic zero-diff idempotency
+        run: |
+          python3 scripts/audit_and_build.py
+          HASH1=$(sha256sum data/processed/metrics_verified.json AUDIT_REPORT.md datapackage.json site/data.js site/data/datapackage.json site/data/metrics_verified.json)
+          python3 scripts/audit_and_build.py
+          HASH2=$(sha256sum data/processed/metrics_verified.json AUDIT_REPORT.md datapackage.json site/data.js site/data/datapackage.json site/data/metrics_verified.json)
+          test "$HASH1" = "$HASH2"
+          pytest -v tests/test_pipeline.py
+
+  build-parquet-and-deploy-pages:
+    needs: audit-and-test
+    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Verify dataset integrity (zero-dependency audit)
-        run: python3 scripts/audit_and_build.py
+      - name: Set up Python 3.12 & install pyarrow
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned pyarrow & pytest
+        run: pip install --quiet pyarrow==18.1.0 pytest==8.3.4
+
+      - name: Build typed Parquet outputs into site/data/ & re-verify
+        run: |
+          python3 scripts/audit_and_build.py
+          test -f site/data/memory_prices.parquet
+          pytest -v tests/test_pipeline.py
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

@@ -1,10 +1,10 @@
 # Open Memory Price Panel (1957–2026)
 
 [![Live Dashboard](https://img.shields.io/badge/Live_Dashboard-Interactive_EN%2F%E4%B8%AD%E6%96%87-1d4ed8?style=flat-square)](https://ryanh-notes.github.io/open-memory-panel/)
-[![Dataset](https://img.shields.io/badge/Audited_Data-v1.2.1_%C2%B7_714_Rows-0f766e?style=flat-square)](https://ryanh-notes.github.io/open-memory-panel/memory-prices.csv)
+[![Dataset](https://img.shields.io/badge/Audited_Data-v2.0.0_%C2%B7_714_Rows-0f766e?style=flat-square)](https://ryanh-notes.github.io/open-memory-panel/memory-prices.csv)
 [![Follow on X](https://img.shields.io/badge/X-Follow_%40ryanh__notes-111827?style=flat-square&logo=x&logoColor=white)](https://x.com/ryanh_notes)
 
-> **The Memory Wall in Numbers (`v1.2.1`, updated Dec 16, 2026)** — An open, reproducible, and audited **714-record** empirical panel (`1957-01-01` to `2026-12-14`) spanning 70 years of DRAM, NAND, HBM, and AI accelerator BoM economics.
+> **The Memory Wall in Numbers (`v2.0.0`, updated Dec 2026)** — An open, reproducible, and audited **714-record** empirical panel (`1957-01-01` to `2026-12-14`) spanning 70 years of DRAM, NAND, HBM, and AI accelerator BoM economics.
 
 [![Open Memory Price Panel Preview](./site/og_preview.png)](https://ryanh-notes.github.io/open-memory-panel/)
 
@@ -23,7 +23,7 @@
 | **3/4 Physical Power & Grid** | [US AI Power & Grid Wall ↗](https://ryanh-notes.github.io/open-ai-power-grid-panel/) | [`open-ai-power-grid-panel`](https://github.com/ryanh-notes/open-ai-power-grid-panel) | DOE/EIA state load DiD (`10,251` rows), `288.5 GW` queue & 22 SEC filers |
 | **4/4 Capital Cycle & ROI** | [AI CapEx, Leases & ROI Wall ↗](https://ryanh-notes.github.io/open-ai-capex-roi-panel/) | [`open-ai-capex-roi-panel`](https://github.com/ryanh-notes/open-ai-capex-roi-panel) | 6 Compute Buyers (`-$22.2B` All-In FCF) vs. 7 Suppliers (`+$269.9B` FCF) |
 
-## Key Empirical Findings (`v1.2.1`)
+## Key Empirical Findings (`v2.0.0`)
 
 1. **Era I — Golden Planar Scaling (`1975–2012`, $n=295$):** `−36.07%/yr` DRAM deflation (halving every `1.55 yrs`, $R^2 = 0.9776$).
 2. **Era II — The Scaling Slowdown Wall (`2013–2024`, disjoint, $n=109$):** Deflation slowed `3.4x` to `−12.31%/yr` (halving stretched to `5.28 yrs`, $R^2 = 0.7098$).
@@ -36,11 +36,32 @@
 
 ---
 
+## Zero-Clone Query via DuckDB / Parquet
+
+All tables and Frictionless metadata (`datapackage.json`) are published statically on GitHub Pages so DuckDB can query them over HTTP range requests with zero repo clone:
+
+```sql
+SELECT date, series, metric, value, unit
+FROM read_parquet('https://ryanh-notes.github.io/open-memory-panel/data/memory_prices.parquet')
+ORDER BY date DESC
+LIMIT 10;
+```
+
+Or in Python (`pip install duckdb`):
+
+```python
+import duckdb
+df = duckdb.sql("SELECT * FROM read_parquet('https://ryanh-notes.github.io/open-memory-panel/data/memory_prices.parquet')").df()
+```
+
+---
+
 ## Reproducible Audit & Build
 
-- **Data Audit & Website Bundle (zero external dependencies):**
+- **Data Audit, Frictionless `datapackage.json` & Website Bundle (zero external dependencies; exports `.parquet` when `pyarrow` is installed):**
   ```bash
   python3 scripts/audit_and_build.py
+  pytest -v tests/test_pipeline.py
   ```
 - **Publication Charts & Typst Variables (requires `matplotlib`, `numpy`):**
   ```bash

@@ -19,6 +19,7 @@ from __future__ import annotations
 import collections
 import csv
 import datetime as dt
+import hashlib
 import json
 import math
 import shutil
@@ -30,7 +31,22 @@ ROOT = Path(__file__).resolve().parent.parent
 RAW_CSV = ROOT / "data" / "raw" / "memory-prices.csv"
 PROCESSED_DIR = ROOT / "data" / "processed"
 SITE_DIR = ROOT / "site"
+SITE_DATA_DIR = SITE_DIR / "data"
 AUDIT_MD = ROOT / "AUDIT_REPORT.md"
+DATAPACKAGE_JSON = ROOT / "datapackage.json"
+
+
+def maybe_write_parquet(csv_path: Path, out_path: Path) -> None:
+    """Export Snappy-compressed Parquet if pyarrow is installed; no-op in stdlib-only mode."""
+    try:
+        import pyarrow.csv as pv  # type: ignore
+        import pyarrow.parquet as pq  # type: ignore
+
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        tbl = pv.read_csv(csv_path)
+        pq.write_table(tbl, out_path, compression="snappy")
+    except Exception:
+        pass
 
 EXPECTED_COLUMNS = [
     "date",
@@ -400,9 +416,12 @@ def audit_and_compute_metrics(
     hbm4_rubin_10gbps_tbps = round(hbm4_stack_cost / 2.56, 1)
     hbm4_rubin_11gbps_tbps = round(hbm4_stack_cost / 2.816, 1)
 
+    fp = hashlib.sha256(RAW_CSV.read_bytes()).hexdigest()
+
     return {
-        "generated_at_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "dataset_version": "v1.2.1",
+        "dataset_version": "v2.0.0",
+        "content_sha256": fp,
+        "fingerprint": fp[:12],
         "checks": {
             **base_checks,
             "epoch_bom_share_max_abs_err_pct": round(max_share_err, 4),
@@ -557,7 +576,7 @@ def render_audit_markdown(metrics: dict[str, Any]) -> str:
         "# Automated Data Audit Report — Open Memory Price Panel (1957–2026)",
         "",
         f"- **Dataset Version:** `{metrics['dataset_version']}`",
-        f"- **Generated (UTC):** `{metrics['generated_at_utc']}`",
+        f"- **Content SHA-256 Fingerprint:** `{metrics['fingerprint']}` (`{metrics['content_sha256']}`)",
         f"- **Total Verified Rows:** `{c['total_rows']}` (`{c['date_min']}` to `{c['date_max']}`)",
         f"- **Assertions Passed:** `{c['all_assertions_passed']}` (0 duplicate keys, 0 non-positive values, BoM share max sum error `{c['epoch_bom_share_max_abs_err_pct']}%`, spend-vs-share max recon error `{c['epoch_spend_share_max_recon_err_pct']}%`)",
         "",
@@ -611,28 +630,100 @@ def render_audit_markdown(metrics: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def build_datapackage(metrics: dict[str, Any], pages_mode: bool = False) -> dict[str, Any]:
+    """Emit Frictionless Data Package v1 metadata with zero wall-clock timestamps."""
+    fp = metrics["content_sha256"]
+    pq_path = "memory_prices.parquet" if pages_mode else "data/processed/memory_prices.parquet"
+    csv_path = "../memory-prices.csv" if pages_mode else "data/raw/memory-prices.csv"
+    metrics_path = "metrics_verified.json" if pages_mode else "data/processed/metrics_verified.json"
+    fields = [
+        {"name": "date", "type": "date"},
+        {"name": "category", "type": "string"},
+        {"name": "series", "type": "string"},
+        {"name": "metric", "type": "string"},
+        {"name": "value", "type": "number"},
+        {"name": "unit", "type": "string"},
+        {"name": "source", "type": "string"},
+        {"name": "n_samples", "type": "integer"},
+        {"name": "representative", "type": "string"},
+        {"name": "notes", "type": "string"},
+    ]
+    return {
+        "profile": "data-package",
+        "name": "open-memory-panel",
+        "title": "Open Memory Price Panel (1957–2026)",
+        "version": "2.0.0",
+        "content_sha256": fp,
+        "fingerprint": metrics["fingerprint"],
+        "homepage": "https://ryanh-notes.github.io/open-memory-panel/",
+        "licenses": [
+            {"name": "MIT", "title": "Code License (MIT)"},
+            {"name": "CC-BY-4.0", "title": "Curated Panel Metadata & Outputs (CC BY 4.0)"},
+        ],
+        "resources": [
+            {
+                "name": "memory_prices_parquet",
+                "title": "Audited Memory & Accelerator BoM Panel (Parquet)",
+                "path": pq_path,
+                "format": "parquet",
+                "mediatype": "application/vnd.apache.parquet",
+                "schema": {"fields": fields, "primaryKey": ["date", "category", "series", "metric"]},
+            },
+            {
+                "name": "memory_prices_csv",
+                "title": "Audited Memory & Accelerator BoM Panel (CSV)",
+                "path": csv_path,
+                "format": "csv",
+                "mediatype": "text/csv",
+                "schema": {"fields": fields, "primaryKey": ["date", "category", "series", "metric"]},
+            },
+            {
+                "name": "metrics_verified",
+                "title": "Verified Statistical Benchmarks & Methodological Caveats (JSON)",
+                "path": metrics_path,
+                "format": "json",
+                "mediatype": "application/json",
+            },
+        ],
+    }
+
+
 def main() -> None:
     PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
     SITE_DIR.mkdir(parents=True, exist_ok=True)
+    SITE_DATA_DIR.mkdir(parents=True, exist_ok=True)
 
     records, base_checks = load_and_validate()
     metrics = audit_and_compute_metrics(records, base_checks)
 
     (PROCESSED_DIR / "panel_clean.json").write_text(
-        json.dumps(records, indent=2, ensure_ascii=False), encoding="utf-8"
+        json.dumps(records, indent=2, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8"
     )
-    (PROCESSED_DIR / "metrics_verified.json").write_text(
-        json.dumps(metrics, indent=2, ensure_ascii=False), encoding="utf-8"
-    )
+    metrics_json = json.dumps(metrics, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
+    (PROCESSED_DIR / "metrics_verified.json").write_text(metrics_json, encoding="utf-8")
+    (SITE_DATA_DIR / "metrics_verified.json").write_text(metrics_json, encoding="utf-8")
 
     bundle = {"metrics": metrics, "records": records}
     (SITE_DIR / "data.js").write_text(
         "// Auto-generated by scripts/audit_and_build.py — do not hand-edit\n"
-        f"window.MEMORY_PANEL_DATA = {json.dumps(bundle, ensure_ascii=False)};\n",
+        f"window.MEMORY_PANEL_DATA = {json.dumps(bundle, ensure_ascii=False, sort_keys=True)};\n",
         encoding="utf-8",
     )
     shutil.copy2(RAW_CSV, SITE_DIR / "memory-prices.csv")
-    AUDIT_MD.write_text(render_audit_markdown(metrics), encoding="utf-8")
+
+    maybe_write_parquet(RAW_CSV, PROCESSED_DIR / "memory_prices.parquet")
+    maybe_write_parquet(RAW_CSV, SITE_DATA_DIR / "memory_prices.parquet")
+
+    DATAPACKAGE_JSON.write_text(
+        json.dumps(build_datapackage(metrics, pages_mode=False), indent=2, ensure_ascii=False, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    (SITE_DATA_DIR / "datapackage.json").write_text(
+        json.dumps(build_datapackage(metrics, pages_mode=True), indent=2, ensure_ascii=False, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+
+    AUDIT_MD.write_text(render_audit_markdown(metrics).rstrip() + "\n", encoding="utf-8")
 
     print("Audit passed! Summary:")
     print(f"  Rows verified : {metrics['checks']['total_rows']}")

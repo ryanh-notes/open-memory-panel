@@ -1,0 +1,142 @@
+{
+  "content_sha256": "efec35ced924f68c56d0bd41c445f600059fe917e19a2f4ad01d498d2700b6dc",
+  "fingerprint": "efec35ced924",
+  "homepage": "https://ryanh-notes.github.io/open-memory-panel/",
+  "licenses": [
+    {
+      "name": "MIT",
+      "title": "Code License (MIT)"
+    },
+    {
+      "name": "CC-BY-4.0",
+      "title": "Curated Panel Metadata & Outputs (CC BY 4.0)"
+    }
+  ],
+  "name": "open-memory-panel",
+  "profile": "data-package",
+  "resources": [
+    {
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "name": "memory_prices_parquet",
+      "path": "data/processed/memory_prices.parquet",
+      "schema": {
+        "fields": [
+          {
+            "name": "date",
+            "type": "date"
+          },
+          {
+            "name": "category",
+            "type": "string"
+          },
+          {
+            "name": "series",
+            "type": "string"
+          },
+          {
+            "name": "metric",
+            "type": "string"
+          },
+          {
+            "name": "value",
+            "type": "number"
+          },
+          {
+            "name": "unit",
+            "type": "string"
+          },
+          {
+            "name": "source",
+            "type": "string"
+          },
+          {
+            "name": "n_samples",
+            "type": "integer"
+          },
+          {
+            "name": "representative",
+            "type": "string"
+          },
+          {
+            "name": "notes",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "date",
+          "category",
+          "series",
+          "metric"
+        ]
+      },
+      "title": "Audited Memory & Accelerator BoM Panel (Parquet)"
+    },
+    {
+      "format": "csv",
+      "mediatype": "text/csv",
+      "name": "memory_prices_csv",
+      "path": "data/raw/memory-prices.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "date",
+            "type": "date"
+          },
+          {
+            "name": "category",
+            "type": "string"
+          },
+          {
+            "name": "series",
+            "type": "string"
+          },
+          {
+            "name": "metric",
+            "type": "string"
+          },
+          {
+            "name": "value",
+            "type": "number"
+          },
+          {
+            "name": "unit",
+            "type": "string"
+          },
+          {
+            "name": "source",
+            "type": "string"
+          },
+          {
+            "name": "n_samples",
+            "type": "integer"
+          },
+          {
+            "name": "representative",
+            "type": "string"
+          },
+          {
+            "name": "notes",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "date",
+          "category",
+          "series",
+          "metric"
+        ]
+      },
+      "title": "Audited Memory & Accelerator BoM Panel (CSV)"
+    },
+    {
+      "format": "json",
+      "mediatype": "application/json",
+      "name": "metrics_verified",
+      "path": "data/processed/metrics_verified.json",
+      "title": "Verified Statistical Benchmarks & Methodological Caveats (JSON)"
+    }
+  ],
+  "title": "Open Memory Price Panel (1957–2026)",
+  "version": "2.0.0"
+}

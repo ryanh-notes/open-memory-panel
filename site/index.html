@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Memory Wall in Numbers (1957–2026) — Open Memory Price Panel</title>
-  <meta name="description" content="An open, audited 713-record empirical panel spanning 70 years of DRAM, NAND, HBM, and AI accelerator BoM economics (v1.2.0, updated Dec 2026)." />
+  <meta name="description" content="An open, audited 714-record empirical panel spanning 70 years of DRAM, NAND, HBM, and AI accelerator BoM economics (v2.0.0, updated Dec 2026)." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="The Memory Wall in Numbers (1957–2026) — Open Memory Price Panel" />
   <meta property="og:description" content="714 audited public records across DRAM, NAND, HBM & AI accelerator BoM. Dec 2026 update: DDR5 holds $12.97/GB while 512Gb TLC NAND wafer spot fell −25.95% in two weeks." />
@@ -12,9 +12,12 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:creator" content="@ryanh_notes" />
   <meta name="twitter:title" content="The Memory Wall in Numbers (1957–2026)" />
-  <meta name="twitter:description" content="714 audited public records across DRAM, NAND, HBM & AI accelerator BoM (v1.2.1, Dec 2026)." />
+  <meta name="twitter:description" content="714 audited public records across DRAM, NAND, HBM & AI accelerator BoM (v2.0.0, Dec 2026)." />
   <meta name="twitter:image" content="./og_preview.png" />
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script
+    src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"
+    integrity="sha384-vsrfeLOOY6KuIYKDlmVH5UiBmgIdB1oEf7p01YgWHuqmOHfZr374+odEv96n9tNC"
+    crossorigin="anonymous"></script>
   <script src="./data.js"></script>
   <style>
     :root {
@@ -372,8 +375,8 @@
         <div class="badge-row">
           <span class="pill verified" id="badge-verified">✓ 714 ROWS AUDITED</span>
           <span class="pill" id="badge-span">1957–2026</span>
-          <span class="pill" style="background:#fef2f2;border-color:#fecaca;color:#b91c1c;font-weight:600;">UPDATED DEC 16, 2026 (v1.2.1)</span>
-          <span class="pill">REPRODUCIBLE PIPELINE</span>
+          <span class="pill" style="background:#fef2f2;border-color:#fecaca;color:#b91c1c;font-weight:600;">UPDATED DEC 16, 2026 (v2.0.0)</span>
+          <span class="pill" id="badge-fp">FP ············</span>
         </div>
         <div class="actions">
           <button class="btn" id="btn-lang" onclick="toggleLang()">中文 / EN</button>
@@ -386,9 +389,9 @@
         The Memory Wall in Numbers (1957–2026)
       </h1>
       <p class="subtitle"
-         data-en="An open, audited 714-record empirical panel (v1.2.1, updated Dec 16, 2026) spanning DRAM, NAND, HBM, and AI accelerator BoM economics. Every chart and KPI below is compiled directly from raw source CSV via a zero-hardcoding Python audit pipeline."
-         data-zh="一个开源、可审计的 714 条实证面板（v1.2.1，更新至 2026 年 12 月 16 日），横跨 DRAM、NAND、HBM 与 AI 加速器 BoM 成本结构。下方所有图表与核心指标均由零硬编码 Python 审计脚本从原始 CSV 自动编译。">
-        An open, audited 714-record empirical panel (v1.2.1, updated Dec 16, 2026) spanning DRAM, NAND, HBM, and AI accelerator BoM economics. Every chart and KPI below is compiled directly from raw source CSV via a zero-hardcoding Python audit pipeline.
+         data-en="An open, audited 714-record empirical panel (v2.0.0, updated Dec 2026) spanning DRAM, NAND, HBM, and AI accelerator BoM economics. Every chart and KPI below is compiled directly from raw source CSV via a zero-hardcoding Python audit pipeline."
+         data-zh="一个开源、可审计的 714 条实证面板（v2.0.0，更新至 2026 年 12 月），横跨 DRAM、NAND、HBM 与 AI 加速器 BoM 成本结构。下方所有图表与核心指标均由零硬编码 Python 审计脚本从原始 CSV 自动编译。">
+        An open, audited 714-record empirical panel (v2.0.0, updated Dec 2026) spanning DRAM, NAND, HBM, and AI accelerator BoM economics. Every chart and KPI below is compiled directly from raw source CSV via a zero-hardcoding Python audit pipeline.
       </p>
     </header>
 
@@ -571,6 +574,26 @@
           </table>
         </div>
       </div>
+    </section>
+
+    <section class="card" style="margin-top:24px;">
+      <div class="card-head">
+        <div>
+          <h2 data-en="Query via DuckDB / Parquet (Zero-Clone HTTP)" data-zh="通过 DuckDB / Parquet 免克隆远程查询">Query via DuckDB / Parquet (Zero-Clone HTTP)</h2>
+          <p class="card-desc" data-en="Query the typed Parquet table directly from GitHub Pages over HTTP range requests, or download the Frictionless Data Package contract." data-zh="直接通过 HTTP Range Request 在 DuckDB 或 Python 中查询托管于 GitHub Pages 的 Parquet 宽表，或下载 Frictionless 数据契约。">Query the typed Parquet table directly from GitHub Pages over HTTP range requests, or download the Frictionless Data Package contract.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="./data/memory_prices.parquet" download>Parquet</a>
+          <a class="btn" href="./data/datapackage.json" target="_blank" rel="noopener">datapackage.json</a>
+          <a class="btn" href="./data/metrics_verified.json" target="_blank" rel="noopener">metrics_verified.json</a>
+          <button class="btn" id="btn-copy-duck" onclick="copyDuckSnippet()">Copy SQL</button>
+        </div>
+      </div>
+      <pre id="duck-snippet" style="margin:0;padding:12px 14px;background:var(--surface-alt);border:1px solid var(--border);border-radius:8px;font-family:var(--mono);font-size:12px;overflow-x:auto;color:var(--ink);">-- DuckDB CLI / Wasm (zero clone)
+SELECT date, series, metric, value, unit FROM read_parquet('https://ryanh-notes.github.io/open-memory-panel/data/memory_prices.parquet') ORDER BY date DESC LIMIT 10;
+
+# Python (pip install duckdb)
+import duckdb; duckdb.sql("SELECT * FROM read_parquet('https://ryanh-notes.github.io/open-memory-panel/data/memory_prices.parquet') LIMIT 10").show()</pre>
     </section>
 
     <footer>
@@ -1120,9 +1143,19 @@
       }).join('');
     }
 
+    function copyDuckSnippet() {
+      const txt = document.getElementById('duck-snippet').textContent;
+      navigator.clipboard?.writeText(txt).then(() => {
+        const btn = document.getElementById('btn-copy-duck');
+        btn.textContent = 'Copied';
+        setTimeout(() => { btn.textContent = 'Copy SQL'; }, 1400);
+      });
+    }
+
     // Init
     document.getElementById('badge-verified').textContent = `✓ ${M.checks.total_rows} ROWS AUDITED`;
     document.getElementById('badge-span').textContent = `${M.checks.date_min.slice(0,4)}–${M.checks.date_max.slice(0,4)}`;
+    if (M.fingerprint) document.getElementById('badge-fp').textContent = `v2.0.0 · FP ${M.fingerprint}`;
     renderKpis();
     renderCallouts();
     renderAuditCards();
