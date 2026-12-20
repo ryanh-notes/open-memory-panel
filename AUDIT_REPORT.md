@@ -20,7 +20,7 @@
 | AI Accelerator HBM Cost Share (2024-01-01 → 2025-10-01) | `51.87%` (`$1.68B/qtr`) → `63.42%` (`$11.00B/qtr`, `6.56x`) | Epoch AI 4-designer BoM panel |
 | HBM-to-Logic Cost Ratio (2025-10-01) | `4.906x` (HBM `63.42%` vs Logic `12.93%`; HBM+Pkg = `78.24%`) | Epoch AI 4-designer BoM panel |
 | Dec 2026 Update — DDR5 Retail & Module Spot | Retail `$12.97/GB` (`9.94x` Era II Dec '26 trend `$1.30`); 16GB module spot `$15.23/GB` | Tom's Hardware / PCPartPicker / DRAMeXchange |
-| Dec 2026 Update — NAND First Crack (Wafer Spot Crash) | 512Gb TLC wafer spot plunged `-20.46%` WoW (`$0.19781` → `$0.15733/GB`); retail SSD `$0.1038/GB` | TrendForce / TechPowerUp / US retail floor |
+| Dec 2026 Update — NAND First Crack (Wafer Spot Crash) | 512Gb TLC wafer spot plunged `-20.46%` WoW (`$0.19781` → `$0.15733/GB`) and `-6.9%` on Dec 14 (`$0.14648/GB`, **`-25.95%`** 2-wk); retail SSD `$0.1038/GB` | TrendForce / TechPowerUp / US retail floor |
 | Dec 2026 Update — HBM4 Q4 Initial Contract Ramp | Est. `>$16.40/GB`; `$295/TBps` at JEDEC 8Gbps base (`-16.2%` vs peak) or **`$210–$231/TBps`** at Rubin-class 10–11Gbps | TrendForce Q4 2026 (`>$2.05/Gb`) |
 
 ## 2. Methodological Caveats & Audited Edge Cases
@@ -35,3 +35,14 @@
    The following rows are tagged `data_status = projected` and rendered with dashed/hollow styling rather than mixed with realized prints: `2026-09-01 HBM $/GB` (`16.5 USD/GB`), `2026-09-01 HBM $/TBps` (`297.0 USD per TB/s`).
 5. **Multi-Metric Schema Discipline:**
    The 714 rows span 4 distinct metrics (`usd_per_gb`: 644, `usd_per_tbps`: 6, `percent_share`: 32, `usd_billion`: 32). Downstream queries MUST filter on `metric` before aggregating.
+
+## 3. Fidelity Scorecard (Deterministic Schema & Accounting Contracts)
+
+| Contract Gate | Status | Audited Value |
+| :--- | :---: | :--- |
+| Primary-Key Uniqueness `(date, category, series, metric)` | `PASS` | `0` duplicates across `714` rows |
+| Strictly Positive Finite Values | `PASS` | `0` non-positive rows |
+| Multi-Metric Domain Integrity | `PASS` | `4` allowed metrics (`usd_per_gb`, `usd_per_tbps`, `percent_share`, `usd_billion`) |
+| Epoch AI BoM Share Sum-to-100% Error | `PASS` | max abs err `0.01%` (`< 0.05%` gate) |
+| Epoch AI Spend-vs-Share Reconciliation | `PASS` | max recon err `0.0048%` (`< 0.15%` gate) |
+| Deterministic Zero-Diff Fingerprint | `PASS` | `fp=efec35ced924` (zero wall-clock timestamps) |

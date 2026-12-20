@@ -101,3 +101,47 @@ def test_parquet_export_when_pyarrow_present() -> None:
         assert p.exists() and p.stat().st_size > 0
         tbl = pq.read_table(p)
         assert tbl.num_rows == expected_rows
+
+
+def test_p2_schema_nullability_and_metric_domain_contracts() -> None:
+    """P2 Pandera-style lightweight schema, nullability, PK & Fidelity Scorecard contracts."""
+    import math
+
+    audit_md = (ROOT / "AUDIT_REPORT.md").read_text(encoding="utf-8")
+    assert "## 3. Fidelity Scorecard" in audit_md
+    assert "`PASS`" in audit_md
+
+    allowed_metrics = {"usd_per_gb", "usd_per_tbps", "percent_share", "usd_billion"}
+    non_null_cols = ("date", "category", "series", "metric", "value", "unit", "source")
+    with RAW_CSV.open("r", encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.DictReader(f))
+    for r in rows:
+        for col in non_null_cols:
+            assert r[col].strip() != "", f"Null/blank required field {col} in {r}"
+        v = float(r["value"])
+        assert math.isfinite(v) and v > 0.0
+        assert r["metric"] in allowed_metrics
+
+    if importlib.util.find_spec("pyarrow") is None:
+        return
+    import pyarrow as pa  # type: ignore
+    import pyarrow.parquet as pq  # type: ignore
+
+    tbl = pq.read_table(SITE_DATA_DIR / "memory_prices.parquet")
+    assert tbl.column_names == EXPECTED_COLUMNS
+    schema = tbl.schema
+    assert pa.types.is_date(schema.field("date").type)
+    assert pa.types.is_floating(schema.field("value").type)
+    assert pa.types.is_integer(schema.field("n_samples").type)
+    for col in non_null_cols:
+        assert tbl[col].null_count == 0, f"Unexpected null in Parquet column {col}"
+    # Confirm primary-key uniqueness directly inside Parquet payload
+    pks = list(
+        zip(
+            tbl["date"].to_pylist(),
+            tbl["category"].to_pylist(),
+            tbl["series"].to_pylist(),
+            tbl["metric"].to_pylist(),
+        )
+    )
+    assert len(pks) == len(set(pks))

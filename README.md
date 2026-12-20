@@ -75,17 +75,32 @@ df = duckdb.sql("SELECT * FROM read_parquet('https://ryanh-notes.github.io/open-
 - **DDR3 Substitution Bias:** In `9` of 24 Keepa DRAM months (every month Jan–Jul 2026), `DRAM cheapest (Keepa)` tracked legacy **DDR3** (`$3.45/GB`), masking DDR4/DDR5 inflation.
 - **Low-Sample Months:** Jul '26 Keepa DDR4 (`$8.41/GB`) has `n=2` listings (Jun '26: `$5.96`, `n=65`); Jul '26 Keepa NAND (`$0.1050/GB`) has `n=21` (recent median `n=109`). Independent Dec '26 benchmarks corroborate both levels.
 - **Source Seams & Channel Lag:** McCallum (`2024-07`) → Keepa (`2024-08`) and Keepa (`2026-07`) → Dec '26 retail/spot trackers are kept in distinct series. Retail/spot prints show wider amplitude than OEM quarterly contracts.
-- **Multi-Metric Discipline:** The `713` rows span 4 metrics (`usd_per_gb`, `usd_per_tbps`, `percent_share`, `usd_billion`). Always filter on `metric` before aggregating.
+- **Multi-Metric Discipline:** The `714` rows span 4 metrics (`usd_per_gb`, `usd_per_tbps`, `percent_share`, `usd_billion`). Always filter on `metric` before aggregating.
+
+---
+
+## Verification Contracts & Cross-Repo Interop
+
+Every push and scheduled Monday CI run verifies deterministic zero-diff idempotency (zero wall-clock timestamps, content-hashed SHA-256 fingerprint), Frictionless `datapackage.json` parity, and typed Apache Parquet schema/nullability/domain contracts (`pytest -v tests/test_pipeline.py`), emitting a machine-audited Fidelity Scorecard in [`AUDIT_REPORT.md`](./AUDIT_REPORT.md).
+
+Because all four pillars publish static Parquet tables on GitHub Pages, you can join memory spot/retail prints directly against Taiwan monthly revenue or U.S. SEC filings in a single zero-clone DuckDB query:
+
+```sql
+SELECT m.date, m.series, m.value AS usd_per_gb
+FROM read_parquet('https://ryanh-notes.github.io/open-memory-panel/data/memory_prices.parquet') m
+WHERE m.metric = 'usd_per_gb' AND m.date >= DATE '2026-11-01'
+ORDER BY m.date DESC, m.series;
+```
 
 ---
 
 ## Data Sources, Attribution & Disclaimer
 
-All `713` observations are compiled strictly from publicly available sources attributed row-by-row:
+All `714` observations are compiled strictly from publicly available sources attributed row-by-row:
 - **John C. McCallum (`jcmit.net` via Internet Archive):** Historical DRAM (`1957–2024`, `n=411`).
 - **Keepa:** Retail DRAM & NAND summary observations (`2016–2026`, `n=214`).
 - **Epoch AI (https://epoch.ai, CC BY 4.0):** Quarterly AI-accelerator BoM share & spend (`2024Q1–2025Q4`, `n=64`), reshaped to long format.
-- **TrendForce / DRAMeXchange / TechPowerUp / SemiAnalysis:** Publicly reported HBM, module spot, and wafer spot benchmarks (`n=14`).
+- **TrendForce / DRAMeXchange / TechPowerUp / SemiAnalysis:** Publicly reported HBM, module spot, and wafer spot benchmarks (`n=15`).
 - **Public Retail Trackers (`market_tracker` & `manual` anchors):** Tom's Hardware, PCPartPicker, Notebookcheck, RamRadar, Newegg, DropReference (`n=10`).
 
 *Curated by Ryan H. ([@ryanh_notes](https://x.com/ryanh_notes)). Informational and empirical research purposes only — **not investment advice**.*
